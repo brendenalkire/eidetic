@@ -1,0 +1,32 @@
+{
+    "schema": 2,
+    "id": "20270101T000000Z-123abc",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "lastCapturedAt": "2027-01-02T03:04:05.006Z",
+    "width": 640,
+    "height": 480,
+    "contentHash": "sha256:abcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd",
+    "origin": "eidetic",
+    "captureMode": "window",
+    "recovered": false,
+    "tags": ["future"],
+    "pinned": false,
+    "note": "Written by a newer build",
+    "futureField": {"x": 1},
+    "shapes": [
+        {
+            "type": "text",
+            "id": "s1",
+            "text": "Total",
+            "position": [12.5, 40.0],
+            "font": {"family": "Segoe UI", "size": 14}
+        },
+        {
+            "type": "rectangle",
+            "id": "s2",
+            "color": "#43A047FF",
+            "strokeWidth": 2,
+            "rect": [8.0, 30.0, 200.0, 24.0]
+        }
+    ]
+}

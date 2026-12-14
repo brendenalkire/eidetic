@@ -1,0 +1,24 @@
+{
+    "schema": 1,
+    "id": "20261212T081530Z-00a1b2",
+    "createdAt": "2026-12-12T08:15:30.004Z",
+    "lastCapturedAt": "2026-12-13T09:00:00.000Z",
+    "width": 1280,
+    "height": 720,
+    "contentHash": "sha256:a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1",
+    "origin": "eidetic",
+    "captureMode": "window",
+    "recovered": false,
+    "tags": ["build", "error"],
+    "pinned": true,
+    "note": "Linker error in the release build",
+    "shapes": [
+        {
+            "type": "rectangle",
+            "id": "s1",
+            "color": "#1E88E5CC",
+            "strokeWidth": 2.5,
+            "rect": [12.5, 8.0, 300.75, 150.25]
+        }
+    ]
+}

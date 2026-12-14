@@ -1,0 +1,23 @@
+{
+    "schema": 1,
+    "id": "20261213T235959Z-ffffff",
+    "createdAt": "2026-12-13T23:59:59.999Z",
+    "lastCapturedAt": "2026-12-13T23:59:59.999Z",
+    "width": 3840,
+    "height": 2160,
+    "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+    "origin": "eidetic",
+    "captureMode": "fullscreen",
+    "recovered": false,
+    "tags": [],
+    "pinned": false,
+    "note": "",
+    "shapes": [
+        {
+            "type": "highlight",
+            "id": "s1",
+            "color": "#FFEB3B66",
+            "rect": [0.0, 0.0, 640.0, 48.5]
+        }
+    ]
+}

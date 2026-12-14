@@ -1,0 +1,1164 @@
+[1] 2026-12-14T04:05:59.645Z Bash: ls -la .workflow-docs/ .workflow-docs/*/ && head -30 .workflow-docs/202612112308_eidetic-windows-v1/*.md | head -200
+[2] 2026-12-14T04:06:10.651Z Bash: ls -la && ls C:/Users/brend/.claude/skills/development-policies/references/ && wc -l .workflow-docs/202612112308_eidetic-windows-v1/* *.md && git log --oneline --all && git branch -a && git status
+[3] 2026-12-14T04:06:30.970Z Bash: git log --oneline -3 main origin/main && sha256sum STYLE-architecture.md STYLE-verification.md STYLE-workflow-docs.md STYLE-workflow-vocabulary.md STYLE-upstream-contracts.md STYLE-agent-handoffs.md STYLE-agent-language.md STYLE-writing.md STYLE-docs.md STYLE-git.md STYLE-vocabulary.md STYLE-cpp.md Docs/eidetic-features.md && gh run list --repo brendenalkire/eidetic --branch main --limit 3 && gh pr list --repo brendenalkire/eidetic --state all && git ls-remote origin 2>&1 | head
+[4] 2026-12-14T04:06:43.810Z Bash: cat STYLE-architecture.md STYLE-verification.md STYLE-agent-handoffs.md STYLE-agent-language.md
+[5] 2026-12-14T04:06:44.715Z Bash: cat STYLE-cpp.md STYLE-vocabulary.md STYLE-git.md STYLE-upstream-contracts.md
+[6] 2026-12-14T04:06:47.442Z Bash: cat STYLE-writing.md STYLE-docs.md STYLE-workflow-docs.md STYLE-workflow-vocabulary.md
+[7] 2026-12-14T04:06:59.813Z Bash: cd /d/Research/Eidetic/.workflow-docs/202612112308_eidetic-windows-v1 && grep -n "^## \|^### \|^#### " 02_tranches.md | head -120
+[8] 2026-12-14T04:07:10.237Z Bash: grep -n "^## \|^### \|^#### " 01_prd.md | head -100
+[9] 2026-12-14T04:07:13.291Z Bash: sed -n '441,483p;611,625p;789,814p;1148,1280p' 01_prd.md
+[10] 2026-12-14T04:07:14.241Z Bash: sed -n '1280,1500p' 01_prd.md
+[11] 2026-12-14T04:07:15.342Z Bash: sed -n '1537,1549p;1621,1667p' 01_prd.md && grep -n "^## " 01_prd.md | sed -n '20,60p'
+[12] 2026-12-14T04:07:18.561Z Bash: sed -n '1919,2078p' 01_prd.md
+[13] 2026-12-14T04:07:22.917Z Bash: cd /d/Research/Eidetic && git ls-files | grep -v "^\.workflow-docs" && cat CMakeLists.txt src/CMakeLists.txt src/core/CMakeLists.txt src/platform/CMakeLists.txt src/platform/win/CMakeLists.txt tests/CMakeLists.txt tests/core/CMakeLists.txt
+[14] 2026-12-14T04:07:26.860Z Bash: cat cmake/*.cmake tests/checks/CMakeLists.txt tests/checks/fixtures/cmake-link/rejects-platform-widgets/* src/core/BuildVersion.* tests/core/tst_BuildVersion.cpp CMakePresets.json
+[15] 2026-12-14T04:07:34.397Z Bash: cat README.md .github/workflows/ci.yml tools/checks/ownership_check.py tools/Enter-MsvcEnvironment.ps1 tools/requirements.txt .gitattributes .gitignore
+[16] 2026-12-14T04:07:42.039Z Bash: cd /d/Research/Eidetic/.workflow-docs/202612112308_eidetic-windows-v1 && grep -n "^#" 03-01_tranche-01--completion-report-1.md && head -60 03-01_tranche-01--completion-report-1--command-log.txt && git -C /d/Research/Eidetic show docs/tranche-01-report --stat | head -20
+[17] 2026-12-14T04:07:59.390Z PowerShell: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all
+[18] 2026-12-14T04:08:55.064Z Bash: SP="C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt"; mkdir -p "$SP"; cd "$SP"
+gh api repos/qt/qtbase/git/ref/tags/v6.12.1 --jq '.object.sha + " " + .object.type'
+for p in src/corelib/io/qstandardpaths_win.cpp src/corelib/io/qsettings.cpp src/corelib/io/qsettings_p.h src/corelib/kernel/qmetatype.cpp src/corelib/serialization/qjsonparser.cpp src/corelib/serialization/qjsonwriter.cpp src/corelib/serialization/qjsonobject.cpp src/corelib/serialization/qjsonvalue.cpp src/corelib/serialization/qjsondocument.cpp src/gui/kernel/qkeysequence.cpp src/gui/painting/qcolor.cpp src/corelib/time/qdatetime.cpp; do
+  f=$(basename $p); gh api -H "Accept: application/vnd.github.raw" "repos/qt/qtbase/contents/$p?ref=v6.12.1" > "$f"; echo "$(wc -l < $f) $f"; done
+[19] 2026-12-14T04:09:29.787Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "ISODateWithMs\|case Qt::ISODate\|fromIsoTimeString\|static QDateTime fromString\|QDateTime QDateTime::fromString(QStringView string, Qt::DateFormat" qdatetime.cpp | head -40
+[20] 2026-12-14T04:09:37.659Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && sed -n '2503,2560p;4720,4790p;5815,5900p' qdatetime.cpp
+[21] 2026-12-14T04:09:50.249Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "^QKeySequence QKeySequence::fromString\|::decodeString\|::encodeString\|^int QKeySequence::assign\|QKeySequence::assign\|Q_OS_APPLE\|Q_OS_MACOS\|Q_OS_DARWIN" qkeysequence.cpp | head -40
+[22] 2026-12-14T04:09:53.343Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && sed -n '10,40p;978,1350p;1541,1560p' qkeysequence.cpp
+[23] 2026-12-14T04:09:59.494Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && sed -n '900,977p' qkeysequence.cpp && grep -n "int QKeySequence::count\|QKeySequence::isEmpty\|operator\[\]" qkeysequence.cpp
+[24] 2026-12-14T04:10:06.253Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "QKeySequence::QKeySequence(const QString" -A 12 qkeysequence.cpp | head -40
+[25] 2026-12-14T04:10:31.947Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "static bool convertToBool\|bool convertToBool" -A 25 qmetatype.cpp | head -40; grep -n "void QSettingsPrivate::setStatus" -A 8 qsettings.cpp; grep -n "bool QConfFile::isWritable" -A 25 qsettings.cpp
+[26] 2026-12-14T04:10:38.891Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "setStatus(\|status = QSettings" qsettings.cpp | head -30; grep -n "void QConfFileSettingsPrivate::syncConfFile" -A 110 qsettings.cpp | head -130
+[27] 2026-12-14T04:10:46.639Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && sed -n '1440,1530p' qsettings.cpp; grep -n "QString QSettingsPrivate::variantToString" -A 60 qsettings.cpp | head -75
+[28] 2026-12-14T04:11:19.548Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "QConfFileSettingsPrivate::~QConfFileSettingsPrivate" -A 40 qsettings.cpp | head -50; grep -n "QConfFile \*QConfFile::fromName" -A 30 qsettings.cpp | head -35; grep -n "QSettings::~QSettings" -A 15 qsettings.cpp
+[29] 2026-12-14T04:11:29.953Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "bool Parser::parseNumber" -A 75 qjsonparser.cpp | head -85; grep -n "nestingLevel\|BOM\|0xef\|xEF\|Utf8BOM\|bom" qjsonparser.cpp | head; grep -n "customAssigningUniqueLast" -B2 -A 12 qjsonparser.cpp | head -40
+[30] 2026-12-14T04:11:34.943Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "parseNumber" qjsonparser.cpp | head; sed -n "$(grep -n '^bool Parser::parseNumber\|^QCborValue Parser::parseNumber\|Parser::parseNumber()' qjsonparser.cpp | tail -1 | cut -d: -f1),+70p" qjsonparser.cpp; grep -n "nestingLimit" qjsonparser*.cpp ../qt/*.h 2>/dev/null | head -3; grep -n "case QCborValue::Double\|case QCborValue::Integer\|QByteArray::number\|qt_doubleToAscii\|DoubleToStringConverter\|FloatingPointShortest" qjsonwriter.cpp
+[31] 2026-12-14T04:11:46.112Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && sed -n '95,130p' qjsonwriter.cpp; grep -n "QJsonValue::QJsonValue(double\|QJsonValue::QJsonValue(qint64\|QJsonValue::QJsonValue(int\|^qint64 QJsonValue::toInteger\|^int QJsonValue::toInt\|^double QJsonValue::toDouble\|comparesEqual(const QJsonValue" qjsonvalue.cpp
+[32] 2026-12-14T04:11:49.427Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && sed -n '155,195p;680,750p;905,960p' qjsonvalue.cpp
+[33] 2026-12-14T04:11:58.008Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "HexArgb" qcolor.cpp | head; grep -n "len == 9\|case 9\|== 9)" -B3 -A10 qcolor.cpp | head -40; sed -n '140,157p' qjsonvalue.cpp; grep -n "QJsonDocument QJsonDocument::fromJson" -A 25 qjsondocument.cpp | head -30
+[34] 2026-12-14T04:12:04.609Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "static qsizetype indexOf\|indexOf(const QExplicitlySharedDataPointer" -A 22 qjsonobject.cpp | head -30; sed -n '15,20p' qjsonparser.cpp; sed -n '228,240p' qjsonparser.cpp
+[35] 2026-12-14T04:12:16.143Z Bash: P="C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/probe"; mkdir -p "$P"; cat > "$P/CMakeLists.txt" <<'EOF'
+cmake_minimum_required(VERSION 3.25)
+project(probe LANGUAGES CXX)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui)
+add_executable(probe main.cpp)
+set_target_properties(probe PROPERTIES CXX_STANDARD 20)
+target_link_libraries(probe PRIVATE Qt6::Core Qt6::Gui)
+EOF
+cat > "$P/main.cpp" <<'EOF'
+#include <QCoreApplication>
+#include <QKeySequence>
+#include <QDateTime>
+#include <QSettings>
+#include <QDir>
+#include <cstdio>
+int main(int argc, char **argv)
+{
+    QCoreApplication app(argc, argv);
+    const char *rows[] = {"", "   ", " ", "Shift+", "Ctrl+Alt", "Shift", "Shift+F11, Ctrl+A", "Num+5", "Nonsense+Q", "F36",
+                          "ctrl+alt+s", "shift+ctrl+meta+alt+a", "print", "Shift + F11", "shift+f11", "Space", "Ctrl+,", ","};
+    for (const char *r : rows) {
+        QKeySequence s = QKeySequence::fromString(QString::fromUtf8(r), QKeySequence::PortableText);
+        std::printf("[%s] count=%d", r, s.count());
+        for (int i = 0; i < s.count(); ++i)
+            std::printf(" key=0x%x mods=0x%x", int(s[i].key()), int(s[i].keyboardModifiers().toInt()));
+        std::printf(" text=[%s]\n", qPrintable(s.toString(QKeySequence::PortableText)));
+    }
+    QDateTime t = QDateTime::fromString(QStringLiteral("2026-12-11T16:03:24.512-08:00"), Qt::ISODateWithMs);
+    std::printf("utc=%s id=%s\n", qPrintable(t.toUTC().toString(Qt::ISODateWithMs)),
+                qPrintable(t.toUTC().toString(QStringLiteral("yyyyMMdd'T'HHmmss'Z'"))));
+    std::printf("unquoted=%s\n", qPrintable(t.toUTC().toString(QStringLiteral("yyyyMMddTHHmmssZ"))));
+    QDateTime m = QDateTime::fromString(QStringLiteral("2026-12-12T24:00:00.000Z"), Qt::ISODateWithMs);
+    std::printf("midnight24 valid=%d %s\n", m.isValid(), qPrintable(m.toString(Qt::ISODateWithMs)));
+    return 0;
+}
+EOF
+echo ok
+[36] 2026-12-14T04:12:18.943Z PowerShell: $P = 'C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\probe'
+. d:\Research\Eidetic\tools\Enter-MsvcEnvironment.ps1 | Out-Null
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+$env:PATH = "d:\Research\Eidetic\.venv\Scripts;C:\Qt\6.12.1\msvc2022_64\bin;$env:PATH"
+cmake -S $P -B "$P\b" -G Ninja -DCMAKE_BUILD_TYPE=Release 2>&1 | Select-Object -Last 1
+cmake --build "$P\b" 2>&1 | Select-Object -Last 2
+& "$P\b\probe.exe"
+[37] 2026-12-14T04:12:45.507Z Bash: file STYLE-vocabulary.md STYLE-cpp.md Docs/eidetic-features.md && date -u +%Y-%m-%dT%H:%M:%S && date +%Y-%m-%dT%H:%M:%S%z && tail -c 200 STYLE-vocabulary.md | od -c | tail -5 && grep -n "header-only target" STYLE-cpp.md
+[38] 2026-12-14T04:12:54.818Z Bash: cd /d/Research/Eidetic/.workflow-docs/202612112308_eidetic-windows-v1 && grep -n "proscribed" 03-01_tranche-01--tasking-1.md | head -20; sed -n '297,334p' 03-01_tranche-01--completion-report-1.md
+[39] 2026-12-14T04:13:31.382Z Bash: cd /d/Research/Eidetic && git diff --stat && git diff -- STYLE-cpp.md && .venv/Scripts/python tools/checks/governance_check.py --root . ; python - <<'EOF'
+import re,pathlib
+t=pathlib.Path('STYLE-vocabulary.md').read_text(encoding='utf-8')
+sec=t[t.index('## Settings keys'):]
+terms=set()
+for line in re.findall(r'\*\*Proscribed alternates:\*\*(.*?)(?:\n\n|\Z)', t, re.S):
+    terms.update(re.findall(r'`([^`]+)`', line))
+terms.add('screenshot')
+hits=[(x) for x in sorted(terms) if re.search(r'\b'+re.escape(x)+r'\b', sec, re.I)]
+print(len(terms),'terms; hits:',hits)
+EOF
+[40] 2026-12-14T04:15:06.346Z Bash: cd /d/Research/Eidetic/src/core && python - <<'EOF'
+import pathlib
+for f,old,new in [("Origin.h","enum class Origin : std::uint8_t {","enum class Origin {"),("CaptureMode.h","enum class CaptureMode : std::uint8_t {","enum class CaptureMode {")]:
+    p=pathlib.Path(f); t=p.read_text(encoding='utf-8'); t=t.replace(old,new).replace("#include <cstdint>\n\n",""); p.write_text(t,encoding='utf-8',newline='\n')
+EOF
+cat Origin.h
+[41] 2026-12-14T04:15:44.484Z Bash: cd /d/Research/Eidetic && cat > src/core/CMakeLists.txt <<'EOF'
+add_library(eidetic_core STATIC
+    BuildVersion.cpp
+    BuildVersion.h
+    CaptureId.cpp
+    CaptureId.h
+    CaptureMode.h
+    Origin.h
+    UtcTimestamp.cpp
+    UtcTimestamp.h
+)
+target_include_directories(eidetic_core PUBLIC ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(eidetic_core PUBLIC Qt6::Core Qt6::Gui Qt6::Sql)
+eidetic_apply_project_options(eidetic_core)
+
+set_property(SOURCE BuildVersion.cpp APPEND PROPERTY
+    COMPILE_DEFINITIONS "EIDETIC_PROJECT_VERSION=\"${PROJECT_VERSION}\""
+)
+EOF
+cat >> tests/core/CMakeLists.txt <<'EOF'
+
+eidetic_add_qt_test(
+    NAME tst_CaptureId
+    SOURCES tst_CaptureId.cpp
+    LIBRARIES eidetic_core
+)
+
+eidetic_add_qt_test(
+    NAME tst_UtcTimestamp
+    SOURCES tst_UtcTimestamp.cpp
+    LIBRARIES eidetic_core
+)
+EOF
+git diff src/core/CMakeLists.txt
+[42] 2026-12-14T04:15:49.312Z PowerShell: Set-Location d:\Research\Eidetic
+$files = git ls-files --others --exclude-standard -- src tests | Where-Object { $_ -match '\.(h|cpp)$' }
+& .venv\Scripts\clang-format.exe -i $files
+$files
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part debug
+[43] 2026-12-14T04:16:08.738Z PowerShell: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part checks
+[44] 2026-12-14T04:16:34.263Z Bash: grep -n -i "nolint" tools/checks/*.py tests/checks/*.py | head; grep -n "_data\|NOLINT" -r tests/checks/fixtures/tidy/ | head
+[45] 2026-12-14T04:16:45.679Z Bash: python - <<'EOF'
+import pathlib,re
+def sub(path, old, new, count=1):
+    p=pathlib.Path(path); t=p.read_text(encoding='utf-8')
+    assert t.count(old)==count, (path, old, t.count(old)); p.write_text(t.replace(old,new),encoding='utf-8',newline='\n')
+sub('src/core/CaptureId.cpp','constexpr quint32 suffixLimit = quint32(1) << 24;','constexpr quint32 suffixLimit = 0x01000000; // 2^24')
+sub('src/core/CaptureId.cpp','    return QDate(decimalValue(text.sliced(0, 4)), decimalValue(text.sliced(4, 2)),\n                 decimalValue(text.sliced(6, 2)));',
+    '    return { decimalValue(text.sliced(0, 4)), decimalValue(text.sliced(4, 2)),\n             decimalValue(text.sliced(6, 2)) };')
+sub('src/core/CaptureId.cpp','    return QTime(decimalValue(text.sliced(9, 2)), decimalValue(text.sliced(11, 2)),\n                 decimalValue(text.sliced(13, 2)));',
+    '    return { decimalValue(text.sliced(9, 2)), decimalValue(text.sliced(11, 2)),\n             decimalValue(text.sliced(13, 2)) };')
+sub('src/core/CaptureId.cpp','    return QDateTime(dateOf(m_text), timeOf(m_text), QTimeZone::UTC);','    return { dateOf(m_text), timeOf(m_text), QTimeZone::UTC };')
+sub('src/core/UtcTimestamp.cpp','    const QDateTime time = QDateTime::fromString','    QDateTime time = QDateTime::fromString')
+for f in ['tests/core/tst_CaptureId.cpp','tests/core/tst_UtcTimestamp.cpp']:
+    p=pathlib.Path(f); t=p.read_text(encoding='utf-8')
+    t=re.sub(r'^(    )void (\w+_data)\(\);$', r'\1// NOLINTNEXTLINE(readability-identifier-naming): Qt Test requires the _data suffix\n\1void \2();', t, flags=re.M)
+    p.write_text(t,encoding='utf-8',newline='\n')
+EOF
+grep -n "NOLINT" tests/core/*.cpp
+[46] 2026-12-14T04:16:53.206Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/CaptureId.cpp src/core/UtcTimestamp.cpp tests/core/tst_CaptureId.cpp tests/core/tst_UtcTimestamp.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all
+[47] 2026-12-14T04:18:25.240Z Bash: python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/HotkeyBinding.cpp'); t=p.read_text(encoding='utf-8')
+old="""    const Qt::Key key = combination.key();
+    if (key == Qt::Key_unknown || isModifierKey(key))"""
+new="""    // A key value of zero names no key; QKeyCombination::fromCombined(0)
+    // produces it.
+    const Qt::Key key = combination.key();
+    if (key == Qt::Key(0) || key == Qt::Key_unknown || isModifierKey(key))"""
+assert t.count(old)==1; p.write_text(t.replace(old,new),encoding='utf-8',newline='\n')
+p=pathlib.Path('src/core/HotkeyBinding.h'); t=p.read_text(encoding='utf-8')
+old="""    // Meta, and whose key is neither Qt::Key_unknown nor a modifier key."""
+new="""    // Meta, and whose key is not zero, not Qt::Key_unknown, and not a
+    // modifier key."""
+assert t.count(old)==1; p.write_text(t.replace(old,new),encoding='utf-8',newline='\n')
+EOF
+[48] 2026-12-14T04:18:51.380Z Bash: sed -i 's/key == Qt::Key(0) ||/key == static_cast<Qt::Key>(0) ||/' src/core/HotkeyBinding.cpp && sed -i 's/QKeyCombination::fromCombined(Qt::ShiftModifier.toInt())/QKeyCombination::fromCombined(static_cast<int>(Qt::ShiftModifier))/' tests/core/tst_HotkeyBinding.cpp && grep -n "static_cast" src/core/HotkeyBinding.cpp tests/core/tst_HotkeyBinding.cpp && python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/CMakeLists.txt'); t=p.read_text()
+t=t.replace("    CaptureMode.h\n","    CaptureMode.h\n    HotkeyBinding.cpp\n    HotkeyBinding.h\n")
+p.write_text(t,newline='\n')
+p=pathlib.Path('tests/core/CMakeLists.txt'); t=p.read_text()
+t+="""
+eidetic_add_qt_test(
+    NAME tst_HotkeyBinding
+    SOURCES tst_HotkeyBinding.cpp
+    LIBRARIES eidetic_core
+)
+"""
+p.write_text(t,newline='\n')
+EOF
+[49] 2026-12-14T04:18:57.013Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/HotkeyBinding.cpp src/core/HotkeyBinding.h tests/core/tst_HotkeyBinding.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -notmatch 'Passed|^-- ' }
+[50] 2026-12-14T04:19:53.050Z Bash: python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/HotkeyBinding.cpp'); t=p.read_text(encoding='utf-8')
+for old,new in [("    return std::find(modifierKeys.begin(), modifierKeys.end(), key) != modifierKeys.end();","    return std::ranges::find(modifierKeys, key) != modifierKeys.end();"),
+                ("key == static_cast<Qt::Key>(0) ||","static_cast<int>(key) == 0 ||")]:
+    assert t.count(old)==1, old; t=t.replace(old,new)
+p.write_text(t,encoding='utf-8',newline='\n')
+EOF
+grep -n "ranges\|static_cast" src/core/HotkeyBinding.cpp
+[51] 2026-12-14T04:20:00.190Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/HotkeyBinding.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -notmatch '^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' } | Out-File -Encoding utf8 C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc-task3.log
+[52] 2026-12-14T04:20:18.659Z Bash: grep -n "define Q_LOGGING_CATEGORY\|define Q_STATIC_LOGGING_CATEGORY\|define QT_IMPL_LOGGING_CATEGORY" -A 6 /c/Qt/6.12.1/msvc2022_64/include/QtCore/qloggingcategory.h | head -40
+[53] 2026-12-14T04:20:59.470Z Bash: cat "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/tc-task3.log" | grep -v "Passed" 
+[54] 2026-12-14T04:21:32.500Z Bash: python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/CMakeLists.txt'); t=p.read_text()
+t=t.replace("    CaptureMode.h\n","    CaptureMode.h\n    DataLocation.cpp\n    DataLocation.h\n    DataRoot.cpp\n    DataRoot.h\n")
+p.write_text(t,newline='\n')
+p=pathlib.Path('tests/core/CMakeLists.txt'); t=p.read_text()
+t+="""
+eidetic_add_qt_test(
+    NAME tst_DataLocation
+    SOURCES tst_DataLocation.cpp
+    LIBRARIES eidetic_core
+)
+"""
+p.write_text(t,newline='\n')
+EOF
+cat src/core/CMakeLists.txt | head -16
+[55] 2026-12-14T04:21:34.801Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/DataRoot.h src/core/DataRoot.cpp src/core/DataLocation.h src/core/DataLocation.cpp tests/core/tst_DataLocation.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -notmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[56] 2026-12-14T04:23:18.716Z Bash: python - <<'EOF'
+import pathlib
+def sub(path, pairs):
+    p=pathlib.Path(path); t=p.read_text(encoding='utf-8')
+    for old,new in pairs:
+        assert t.count(old)==1,(path,old); t=t.replace(old,new)
+    p.write_text(t,encoding='utf-8',newline='\n')
+sub('src/core/DataRoot.h',[("#include <QString>\n","#include <QString>\n\n#include <cstdint>\n"),("enum class DataLocationKind {","enum class DataLocationKind : std::uint8_t {")])
+sub('src/core/Origin.h',[("#pragma once\n","#pragma once\n\n#include <cstdint>\n"),("enum class Origin {","enum class Origin : std::uint8_t {")])
+sub('src/core/CaptureMode.h',[("#pragma once\n","#pragma once\n\n#include <cstdint>\n"),("enum class CaptureMode {","enum class CaptureMode : std::uint8_t {")])
+sub('tests/core/tst_DataLocation.cpp',[("    const DataRoot copy = *first;\n    QVERIFY(copy == *second);","    DataRoot copy = *second;\n    copy = *first;\n    QVERIFY(copy == *second);")])
+EOF
+cat src/core/Origin.h
+[57] 2026-12-14T04:23:24.634Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/DataRoot.h src/core/Origin.h src/core/CaptureMode.h tests/core/tst_DataLocation.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[58] 2026-12-14T04:25:07.521Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt" && grep -n "void QSettingsPrivate::iniEscapedString\|void QSettingsPrivate::iniEscapedStringList\|bool QSettingsPrivate::iniUnescapedStringList" -A 40 qsettings.cpp | grep -n "','\|u','\|\"\|needsQuotes\|inQuotedString\|startsWith\|isNull\|@" | head -30
+[59] 2026-12-14T04:26:08.874Z Bash: python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/Settings.cpp'); t=p.read_text(encoding='utf-8')
+pairs=[("""    std::optional<T> fallback = parse(declarationOf(key).defaultText.toString());
+    if (!fallback)
+        qFatal("The default text of the settings key %ls does not parse",
+               qUtf16Printable(declarationOf(key).key.toString()));
+    return *std::move(fallback);""","""    // The table default always parses; a failure is a programmer error.
+    std::optional<T> fallback = parse(declarationOf(key).defaultText.toString());
+    Q_ASSERT(fallback);
+    return *std::move(fallback);"""),
+("""    if (text.isEmpty())
+        return std::optional<QDateTime>();
+    std::optional<QDateTime> time = parseUtcTimestamp(text);
+    if (!time)
+        return std::nullopt;
+    return time;""","""    if (text.isEmpty())
+        return std::optional<std::optional<QDateTime>>(std::in_place);
+    std::optional<QDateTime> time = parseUtcTimestamp(text);
+    if (!time)
+        return std::nullopt;
+    return std::optional<std::optional<QDateTime>>(std::in_place, *std::move(time));"""),
+("keys.reserve(qsizetype(keyTable.size()));","keys.reserve(static_cast<qsizetype>(keyTable.size()));"),
+("#include <cstdint>\n","#include <cstdint>\n#include <utility>\n")]
+for o,n in pairs:
+    assert t.count(o)==1,o; t=t.replace(o,n)
+p.write_text(t,encoding='utf-8',newline='\n')
+EOF
+echo done
+[60] 2026-12-14T04:27:30.144Z Bash: python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/CMakeLists.txt'); t=p.read_text()
+t=t.replace("    Origin.h\n","    Origin.h\n    Settings.cpp\n    Settings.h\n")
+p.write_text(t,newline='\n')
+p=pathlib.Path('tests/core/CMakeLists.txt'); t=p.read_text()
+t+="""
+eidetic_add_qt_test(
+    NAME tst_Settings
+    SOURCES tst_Settings.cpp
+    LIBRARIES eidetic_core
+)
+"""
+p.write_text(t,newline='\n')
+EOF
+echo ok
+[61] 2026-12-14T04:27:32.247Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/Settings.h src/core/Settings.cpp tests/core/tst_Settings.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part debug 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[62] 2026-12-14T04:27:55.696Z PowerShell: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[63] 2026-12-14T04:28:46.008Z Bash: sed -i 's/clang-tidy.exe 2>&1 | Select-Object -Last 60/clang-tidy.exe 2>\&1 | Select-Object -Last 600/' "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/tc.ps1" && grep -n "Last 600" "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/tc.ps1" && python - <<'EOF'
+import pathlib,re
+p=pathlib.Path('src/core/Settings.cpp'); t=p.read_text(encoding='utf-8')
+start=t.index('constexpr std::array keyTable{'); end=t.index('};',start)+2
+rows=[("Version","settings/version","1","D31"),("HotkeyBinding","hotkey/binding","Shift+F11","D10"),
+("IngestEnabled","ingest/enabled","false","D06, L17"),("PreviewEnabled","preview/enabled","true","D12"),
+("HistoryCap","history/cap","1000","D22"),("StartAtLoginEnabled","startAtLogin/enabled","false","story 68, R13"),
+("UpdateCheckEnabled","updateCheck/enabled","true","D14, OQ3"),("UpdateCheckLastCheckedAt","updateCheck/lastCheckedAt","","D14; empty means no update check has run"),
+("FirstRunCompleted","firstRun/completed","false","L36"),("GalleryFirstCloseNoticeShown","gallery/firstCloseNoticeShown","false","R17")]
+body="constexpr std::array keyTable{\n"
+for i,k,d,c in rows:
+    body+=f"    // {c}\n    KeyDeclaration{{ .id = SettingsKey::{i}, .key = u\"{k}\", .defaultText = u\"{d}\" }},\n"
+body+="};"
+t=t[:start]+body+t[end:]
+p.write_text(t,encoding='utf-8',newline='\n')
+EOF
+sed -n '44,80p' src/core/Settings.cpp
+[64] 2026-12-14T04:28:50.780Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/Settings.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[65] 2026-12-14T04:30:27.456Z Bash: python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/CMakeLists.txt'); t=p.read_text()
+t=t.replace("add_library(eidetic_core STATIC\n","add_library(eidetic_core STATIC\n    Annotation.cpp\n    Annotation.h\n")
+t=t.replace("    CaptureMode.h\n","    CaptureMode.h\n    CaptureRecord.h\n")
+t=t.replace("    Settings.h\n","    Settings.h\n    Shape.h\n")
+p.write_text(t,newline='\n')
+p=pathlib.Path('tests/core/CMakeLists.txt'); t=p.read_text()
+t+="""
+eidetic_add_qt_test(
+    NAME tst_Annotation
+    SOURCES tst_Annotation.cpp
+    LIBRARIES eidetic_core
+)
+"""
+p.write_text(t,newline='\n')
+EOF
+head -24 src/core/CMakeLists.txt
+[66] 2026-12-14T04:30:29.702Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/Shape.h src/core/Annotation.h src/core/Annotation.cpp src/core/CaptureRecord.h tests/core/tst_Annotation.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[67] 2026-12-14T04:34:57.872Z Bash: python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/SidecarCodec.cpp'); t=p.read_text(encoding='utf-8')
+start=t.index('// Reads one known shape of type type.')
+end=t.index('QString knownShapeId(const Shape &shape)')
+new='''// Each reader below reads one known shape type in S03 member order, so that
+// the first failure names the first failing member in that order. A reader
+// returns std::nullopt after members records the failure.
+std::optional<Shape> readArrow(ShapeMembers &members)
+{
+    const std::optional<QString> id = members.readId();
+    if (!id)
+        return std::nullopt;
+    const std::optional<QColor> color = members.readColorMember();
+    if (!color)
+        return std::nullopt;
+    const std::optional<qreal> strokeWidth = members.readStrokeWidth();
+    if (!strokeWidth)
+        return std::nullopt;
+    const std::optional<QPointF> from = members.readPoint(fromMember);
+    if (!from)
+        return std::nullopt;
+    const std::optional<QPointF> to = members.readPoint(toMember);
+    if (!to)
+        return std::nullopt;
+    return ArrowShape{ .id = *id,
+                       .color = *color,
+                       .strokeWidth = *strokeWidth,
+                       .from = *from,
+                       .to = *to,
+                       .unknownFields = members.unknownMembers() };
+}
+
+std::optional<Shape> readRectangle(ShapeMembers &members)
+{
+    const std::optional<QString> id = members.readId();
+    if (!id)
+        return std::nullopt;
+    const std::optional<QColor> color = members.readColorMember();
+    if (!color)
+        return std::nullopt;
+    const std::optional<qreal> strokeWidth = members.readStrokeWidth();
+    if (!strokeWidth)
+        return std::nullopt;
+    const std::optional<QRectF> rect = members.readRect();
+    if (!rect)
+        return std::nullopt;
+    return RectangleShape{ .id = *id,
+                           .color = *color,
+                           .strokeWidth = *strokeWidth,
+                           .rect = *rect,
+                           .unknownFields = members.unknownMembers() };
+}
+
+std::optional<Shape> readHighlight(ShapeMembers &members)
+{
+    const std::optional<QString> id = members.readId();
+    if (!id)
+        return std::nullopt;
+    const std::optional<QColor> color = members.readColorMember();
+    if (!color)
+        return std::nullopt;
+    const std::optional<QRectF> rect = members.readRect();
+    if (!rect)
+        return std::nullopt;
+    return HighlightShape{
+        .id = *id, .color = *color, .rect = *rect, .unknownFields = members.unknownMembers()
+    };
+}
+
+std::optional<Shape> readPixelate(ShapeMembers &members)
+{
+    const std::optional<QString> id = members.readId();
+    if (!id)
+        return std::nullopt;
+    const std::optional<QRectF> rect = members.readRect();
+    if (!rect)
+        return std::nullopt;
+    const std::optional<int> blockSize = members.readBlockSize();
+    if (!blockSize)
+        return std::nullopt;
+    return PixelateShape{ .id = *id,
+                          .rect = *rect,
+                          .blockSize = *blockSize,
+                          .unknownFields = members.unknownMembers() };
+}
+
+// Reads one known shape of type type. Returns the shape, or std::nullopt with
+// failure set.
+std::optional<Shape> readKnownShape(QLatin1StringView type, const QJsonObject &object,
+                                    const QString &path, Outcome &failure)
+{
+    ShapeMembers members(object, path);
+    std::optional<Shape> shape;
+    if (type == arrowType)
+        shape = readArrow(members);
+    else if (type == rectangleType)
+        shape = readRectangle(members);
+    else if (type == highlightType)
+        shape = readHighlight(members);
+    else
+        shape = readPixelate(members);
+    if (!shape)
+        failure = members.failure();
+    return shape;
+}
+
+'''
+t=t[:start]+new+t[end:]
+pairs=[("""QString elementPath(QLatin1StringView array, qsizetype index)
+{
+    return array + u'[' + QString::number(index) + u']';
+}""","""QString elementPath(QLatin1StringView array, qsizetype index)
+{
+    return QString(array) + u'[' + QString::number(index) + u']';
+}"""),
+("""std::optional<Origin> readOrigin(const QJsonValue &value)
+{
+    const QString text = value.toString();
+    if (!value.isString())
+        return std::nullopt;
+""","""std::optional<Origin> readOrigin(const QJsonValue &value)
+{
+    if (!value.isString())
+        return std::nullopt;
+    const QString text = value.toString();
+"""),
+("    QJsonParseError parseError;\n","    QJsonParseError parseError{};\n"),
+("""                  contentHashPrefix + QString::fromLatin1(record.contentHash.toHex()));""","""                  QString(contentHashPrefix) + QString::fromLatin1(record.contentHash.toHex()));"""),
+]
+for o,n in pairs:
+    assert t.count(o)==1,o; t=t.replace(o,n)
+p.write_text(t,encoding='utf-8',newline='\n')
+EOF
+grep -n "readKnownShape\|Q_ASSERT(type" src/core/SidecarCodec.cpp
+[68] 2026-12-14T04:35:16.109Z Bash: mkdir -p tests/fixtures/sidecars/malformed && cd tests/fixtures/sidecars && cat > schema1-arrow.json <<'EOF'
+{
+    "schema": 1,
+    "id": "20261212T000324Z-7f3a9c",
+    "createdAt": "2026-12-12T00:03:24.512Z",
+    "lastCapturedAt": "2026-12-12T00:03:24.512Z",
+    "width": 1920,
+    "height": 1080,
+    "contentHash": "sha256:3f9a1c0e5b7d2a4f6e8c1b3d5f7a9c2e4b6d8f0a1c3e5b7d9f2a4c6e8b0d1f3a",
+    "origin": "eidetic",
+    "captureMode": "region",
+    "recovered": false,
+    "tags": ["invoice"],
+    "pinned": false,
+    "note": "",
+    "shapes": [
+        {
+            "type": "arrow",
+            "id": "s1",
+            "color": "#E53935FF",
+            "strokeWidth": 4,
+            "from": [10.25, 20.5],
+            "to": [123.456789012345, 120.0625]
+        }
+    ]
+}
+EOF
+cat > schema1-rectangle.json <<'EOF'
+{
+    "schema": 1,
+    "id": "20261212T081530Z-00a1b2",
+    "createdAt": "2026-12-12T08:15:30.004Z",
+    "lastCapturedAt": "2026-12-13T09:00:00.000Z",
+    "width": 1280,
+    "height": 720,
+    "contentHash": "sha256:a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1",
+    "origin": "eidetic",
+    "captureMode": "window",
+    "recovered": false,
+    "tags": ["build", "error"],
+    "pinned": true,
+    "note": "Linker error in the release build",
+    "shapes": [
+        {
+            "type": "rectangle",
+            "id": "s1",
+            "color": "#1E88E5CC",
+            "strokeWidth": 2.5,
+            "rect": [12.5, 8.0, 300.75, 150.25]
+        }
+    ]
+}
+EOF
+cat > schema1-highlight.json <<'EOF'
+{
+    "schema": 1,
+    "id": "20261213T235959Z-ffffff",
+    "createdAt": "2026-12-13T23:59:59.999Z",
+    "lastCapturedAt": "2026-12-13T23:59:59.999Z",
+    "width": 3840,
+    "height": 2160,
+    "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+    "origin": "eidetic",
+    "captureMode": "fullscreen",
+    "recovered": false,
+    "tags": [],
+    "pinned": false,
+    "note": "",
+    "shapes": [
+        {
+            "type": "highlight",
+            "id": "s1",
+            "color": "#FFEB3B66",
+            "rect": [0.0, 0.0, 640.0, 48.5]
+        }
+    ]
+}
+EOF
+cat > schema1-pixelate.json <<'EOF'
+{
+    "schema": 1,
+    "id": "20261201T120000Z-000000",
+    "createdAt": "2026-12-01T12:00:00.000Z",
+    "lastCapturedAt": "2026-12-01T12:00:00.000Z",
+    "width": 800,
+    "height": 600,
+    "contentHash": "sha256:9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d",
+    "origin": "eidetic",
+    "captureMode": "region",
+    "recovered": false,
+    "tags": ["password"],
+    "pinned": false,
+    "note": "",
+    "shapes": [
+        {
+            "type": "pixelate",
+            "id": "s1",
+            "rect": [40.0, 40.0, 300.0, 60.0],
+            "blockSize": 16
+        },
+        {
+            "type": "pixelate",
+            "id": "s2",
+            "rect": [400.5, 10.0, 120.0, 30.0],
+            "blockSize": 8
+        }
+    ]
+}
+EOF
+cat > schema1-clipboard.json <<'EOF'
+{
+    "schema": 1,
+    "id": "20261210T071205Z-5d6e7f",
+    "createdAt": "2026-12-10T07:12:05.250Z",
+    "lastCapturedAt": "2026-12-11T10:00:00.125Z",
+    "width": 512,
+    "height": 384,
+    "contentHash": "sha256:5D6E7F8091A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D5E6F708192A3B4C",
+    "origin": "clipboard",
+    "captureMode": null,
+    "recovered": false,
+    "tags": ["Invoice", "日本"],
+    "pinned": false,
+    "note": "Rechnung für März ✓",
+    "shapes": []
+}
+EOF
+cat > schema1-recovered.json <<'EOF'
+{
+    "schema": 1,
+    "id": "20261105T060708Z-abcdef",
+    "createdAt": "2026-11-05T06:07:08.000Z",
+    "lastCapturedAt": "2026-11-05T06:07:08.000Z",
+    "width": 1,
+    "height": 1,
+    "contentHash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "origin": "eidetic",
+    "captureMode": null,
+    "recovered": true,
+    "tags": [],
+    "pinned": false,
+    "note": "",
+    "shapes": []
+}
+EOF
+head -c $(grep -b -o '"color"' schema1-arrow.json | head -1 | cut -d: -f1) schema1-arrow.json > malformed/truncated.json
+printf '[]\n' > malformed/not-an-object.json
+: > malformed/empty.json
+ls -la . malformed; tail -c 80 malformed/truncated.json; echo; wc -c malformed/*
+[69] 2026-12-14T04:37:10.023Z Bash: cd /d/Research/Eidetic && python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/CMakeLists.txt'); t=p.read_text()
+t=t.replace("    Shape.h\n","    Shape.h\n    SidecarCodec.cpp\n    SidecarCodec.h\n")
+p.write_text(t,newline='\n')
+p=pathlib.Path('tests/core/CMakeLists.txt'); t=p.read_text()
+t+="""
+eidetic_add_qt_test(
+    NAME tst_SidecarCodec
+    SOURCES tst_SidecarCodec.cpp
+    LIBRARIES eidetic_core
+)
+target_compile_definitions(tst_SidecarCodec PRIVATE
+    "EIDETIC_TEST_SIDECAR_FIXTURES_DIR=\\"${PROJECT_SOURCE_DIR}/tests/fixtures/sidecars\\""
+)
+"""
+p.write_text(t,newline='\n')
+EOF
+tail -12 tests/core/CMakeLists.txt
+[70] 2026-12-14T04:37:12.423Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/SidecarCodec.h src/core/SidecarCodec.cpp tests/core/tst_SidecarCodec.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part debug 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[71] 2026-12-14T04:37:37.964Z PowerShell: $env:PATH = "C:\Qt\6.12.1\msvc2022_64\bin;$env:PATH"
+& d:\Research\Eidetic\build\windows-msvc-x64-debug\tests\core\tst_SidecarCodec.exe 2>&1 | Select-Object -Last 6
+& d:\Research\Eidetic\build\windows-msvc-x64-debug\tests\core\tst_SidecarCodec.exe -v2 2>&1 | Select-String -Pattern '^PASS ' | Measure-Object | Select-Object -ExpandProperty Count
+& d:\Research\Eidetic\build\windows-msvc-x64-debug\tests\core\tst_DataLocation.exe 2>&1 | Select-Object -Last 4
+& d:\Research\Eidetic\build\windows-msvc-x64-debug\tests\core\tst_Settings.exe 2>&1 | Select-Object -Last 3
+[72] 2026-12-14T04:37:40.635Z Bash: find build/windows-msvc-x64-debug -name "tst_*.exe" | head
+[73] 2026-12-14T04:37:44.565Z PowerShell: $env:PATH = "C:\Qt\6.12.1\msvc2022_64\bin;$env:PATH"; $b='d:\Research\Eidetic\build\windows-msvc-x64-debug'
+foreach ($t in 'tst_SidecarCodec','tst_DataLocation','tst_Settings','tst_HotkeyBinding','tst_CaptureId','tst_UtcTimestamp','tst_Annotation') { & "$b\$t.exe" 2>&1 | Select-String -Pattern '^Totals|SKIP' }
+[74] 2026-12-14T04:37:50.329Z Bash: cd /d/Research/Eidetic/build/windows-msvc-x64-debug && export PATH="/c/Qt/6.12.1/msvc2022_64/bin:$PATH" && for t in tst_SidecarCodec tst_DataLocation tst_Settings tst_HotkeyBinding tst_CaptureId tst_UtcTimestamp tst_Annotation; do ./$t.exe 2>&1 | grep -E "^Totals|SKIP"; done
+[75] 2026-12-14T04:37:54.688Z Bash: cd /d/Research/Eidetic/build/windows-msvc-x64-debug && export PATH="/c/Qt/6.12.1/msvc2022_64/bin:$PATH" && ./tst_SidecarCodec.exe -o out.txt,txt; echo "exit=$?"; tail -5 out.txt 2>/dev/null; ls -la out.txt 2>&1
+[76] 2026-12-14T04:38:01.281Z Bash: rm -f /d/Research/Eidetic/build/windows-msvc-x64-debug/out.txt; O="C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/testout"; mkdir -p "$O"; cd /d/Research/Eidetic/build/windows-msvc-x64-debug && export PATH="/c/Qt/6.12.1/msvc2022_64/bin:$PATH" && for t in tst_SidecarCodec tst_DataLocation tst_Settings tst_HotkeyBinding tst_CaptureId tst_UtcTimestamp tst_Annotation; do ./$t.exe -o "$O/$t.txt,txt" >/dev/null 2>&1; echo "$t exit=$? $(grep -E '^Totals' $O/$t.txt)"; grep -E "^SKIP|^QWARN|^FAIL" "$O/$t.txt"; done
+[77] 2026-12-14T04:38:07.303Z PowerShell: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[78] 2026-12-14T04:39:19.146Z Bash: cd /d/Research/Eidetic && sed -i 's/    for (const QJsonValue &element : array) {/    for (const QJsonValue element : array) {/' src/core/SidecarCodec.cpp && sed -i 's/<< "{\\"id\\": \\"s1\\"}"_ba/<< R"({"id": "s1"})"_ba/' tests/core/tst_SidecarCodec.cpp && grep -n 'QJsonValue element\|R"({"id"' src/core/SidecarCodec.cpp tests/core/tst_SidecarCodec.cpp
+[79] 2026-12-14T04:39:24.055Z Bash: sed -i 's/    for (const QJsonValue element : array) {/    for (const auto \&element : array) {/' src/core/SidecarCodec.cpp && grep -n "const auto &element" src/core/SidecarCodec.cpp
+[80] 2026-12-14T04:39:26.159Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/SidecarCodec.cpp tests/core/tst_SidecarCodec.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[81] 2026-12-14T04:41:06.037Z Bash: cd /d/Research/Eidetic/tests/fixtures/sidecars && cat > schema1-unknown-fields.json <<'EOF'
+{
+    "schema": 1,
+    "id": "20261212T101010Z-0a0b0c",
+    "createdAt": "2026-12-12T10:10:10.010Z",
+    "lastCapturedAt": "2026-12-12T11:11:11.011Z",
+    "width": 1024,
+    "height": 768,
+    "contentHash": "sha256:c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+    "origin": "eidetic",
+    "captureMode": "region",
+    "recovered": false,
+    "tags": ["report"],
+    "pinned": true,
+    "note": "Fields from a newer build",
+    "futureString": "naïve \"quoted\" \\ text",
+    "futureInteger": 9007199254740993,
+    "futureMaxInteger": 9223372036854775807,
+    "futureNegative": -42,
+    "futureDouble": 0.1,
+    "futureBool": true,
+    "futureNull": null,
+    "futureEmptyObject": {},
+    "futureEmptyArray": [],
+    "futureNested": {"a": [1, {"b": "c"}], "d": 2.5},
+    "shapes": [
+        {
+            "type": "arrow",
+            "id": "s1",
+            "color": "#E53935FF",
+            "strokeWidth": 3,
+            "from": [100.5, 200.25],
+            "to": [300.0, 400.125],
+            "futureHeadStyle": "open"
+        },
+        {
+            "type": "callout",
+            "id": "s2",
+            "anchor": [5, 5],
+            "text": "later"
+        },
+        {
+            "type": "pixelate",
+            "id": "s3",
+            "rect": [10.0, 20.0, 160.0, 32.0],
+            "blockSize": 16
+        }
+    ]
+}
+EOF
+cat > schema2-newer.json <<'EOF'
+{
+    "schema": 2,
+    "id": "20270101T000000Z-123abc",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "lastCapturedAt": "2027-01-02T03:04:05.006Z",
+    "width": 640,
+    "height": 480,
+    "contentHash": "sha256:abcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd",
+    "origin": "eidetic",
+    "captureMode": "window",
+    "recovered": false,
+    "tags": ["future"],
+    "pinned": false,
+    "note": "Written by a newer build",
+    "futureField": {"x": 1},
+    "shapes": [
+        {
+            "type": "text",
+            "id": "s1",
+            "text": "Total",
+            "position": [12.5, 40.0],
+            "font": {"family": "Segoe UI", "size": 14}
+        },
+        {
+            "type": "rectangle",
+            "id": "s2",
+            "color": "#43A047FF",
+            "strokeWidth": 2,
+            "rect": [8.0, 30.0, 200.0, 24.0]
+        }
+    ]
+}
+EOF
+python -c "import json,sys; [json.load(open(f,encoding='utf-8')) for f in sys.argv[1:]]; print('valid')" schema1-unknown-fields.json schema2-newer.json schema1-*.json
+[82] 2026-12-14T04:41:33.837Z Bash: cd /d/Research/Eidetic && python - <<'EOF'
+import pathlib
+p=pathlib.Path('tests/core/tst_SidecarCodec.cpp'); t=p.read_text(encoding='utf-8')
+decl_old="""    void reportsEachInvalidValue();
+};"""
+decl_new="""    void reportsEachInvalidValue();
+    void preservesUnknownTopLevelFields();
+    void keepsUnsupportedShapeInPlace();
+    void keepsUnknownMembersOfKnownShape();
+    void readsNewerSchemaAndKeepsIt();
+    void everyFixtureSurvivesRewrite();
+};"""
+assert t.count(decl_old)==1; t=t.replace(decl_old,decl_new)
+helper_old="""void verifyRejected(const ParseResult &result, SidecarParseError error, const QString &field)"""
+helper_new="""// Compares the compact JSON text of every top-level key of before that
+// SidecarCodec does not know with the same key in after.
+void verifyUnknownKeysSurvive(const QJsonObject &before, const QJsonObject &after)
+{
+    for (const QString &key : before.keys()) {
+        if (knownTopLevelKeys().contains(key))
+            continue;
+        QVERIFY2(after.contains(key), qPrintable(key));
+        QCOMPARE(compactText(after.value(key)), compactText(before.value(key)));
+    }
+}
+
+void verifyRejected(const ParseResult &result, SidecarParseError error, const QString &field)"""
+assert t.count(helper_old)==1; t=t.replace(helper_old,helper_new)
+body_old="""QTEST_GUILESS_MAIN(TestSidecarCodec)"""
+body_new='''void TestSidecarCodec::preservesUnknownTopLevelFields()
+{
+    const QByteArray fixture = readFixture(u"schema1-unknown-fields.json"_s);
+    const ParseResult parsed = SidecarCodec::parse(fixture);
+    if (!parsed.sidecar)
+        QFAIL(qPrintable(u"the fixture was rejected at "_s + parsed.errorField));
+
+    QStringList preservedKeys = parsed.sidecar->preserved.unknownFields.keys();
+    QStringList expectedKeys{
+        u"futureString"_s,     u"futureInteger"_s,     u"futureMaxInteger"_s, u"futureNegative"_s,
+        u"futureDouble"_s,     u"futureBool"_s,        u"futureNull"_s,       u"futureEmptyObject"_s,
+        u"futureEmptyArray"_s, u"futureNested"_s,
+    };
+    preservedKeys.sort();
+    expectedKeys.sort();
+    QCOMPARE(preservedKeys, expectedKeys);
+
+    const QJsonObject before = jsonObjectOf(fixture);
+    const QJsonObject after = jsonObjectOf(
+            SidecarCodec::serialize(parsed.sidecar->record, parsed.sidecar->preserved));
+    verifyUnknownKeysSurvive(before, after);
+    if (QTest::currentTestFailed())
+        return;
+    // Literal texts: an integer above 2^53 survives only as an integer, and
+    // QJsonValue::operator== would accept 9007199254740992 here.
+    QCOMPARE(compactText(after.value(u"futureInteger"_s)), "[9007199254740993]"_ba);
+    QCOMPARE(compactText(after.value(u"futureMaxInteger"_s)), "[9223372036854775807]"_ba);
+    QCOMPARE(compactText(after.value(u"futureNested"_s)), R"([{"a":[1,{"b":"c"}],"d":2.5}])"_ba);
+    QCOMPARE(after.value(u"futureString"_s).toString(), u"naïve \\"quoted\\" \\\\ text"_s);
+}
+
+void TestSidecarCodec::keepsUnsupportedShapeInPlace()
+{
+    const QByteArray fixture = readFixture(u"schema1-unknown-fields.json"_s);
+    const ParseResult parsed = SidecarCodec::parse(fixture);
+    if (!parsed.sidecar)
+        QFAIL("the unknown-fields fixture was rejected");
+    const QList<Shape> &shapes = parsed.sidecar->record.annotation.shapes;
+    QCOMPARE(shapes.size(), 3);
+    QVERIFY(std::holds_alternative<ArrowShape>(shapes.at(0)));
+    QVERIFY(std::holds_alternative<eidetic::core::UnsupportedShape>(shapes.at(1)));
+    QVERIFY(std::holds_alternative<PixelateShape>(shapes.at(2)));
+    QVERIFY(parsed.sidecar->record.annotation.hasUnsupportedShapes());
+
+    const QJsonArray before = jsonObjectOf(fixture).value(u"shapes"_s).toArray();
+    const QJsonArray after = jsonObjectOf(SidecarCodec::serialize(parsed.sidecar->record,
+                                                                  parsed.sidecar->preserved))
+                                     .value(u"shapes"_s)
+                                     .toArray();
+    QCOMPARE(after.size(), 3);
+    QCOMPARE(compactText(after.at(1)), compactText(before.at(1)));
+    QCOMPARE(compactText(after.at(1)),
+             R"([{"anchor":[5,5],"id":"s2","text":"later","type":"callout"}])"_ba);
+    QCOMPARE(after.at(0).toObject().value(u"type"_s).toString(), u"arrow"_s);
+    QCOMPARE(after.at(2).toObject().value(u"type"_s).toString(), u"pixelate"_s);
+}
+
+void TestSidecarCodec::keepsUnknownMembersOfKnownShape()
+{
+    const ParseResult parsed = SidecarCodec::parse(readFixture(u"schema1-unknown-fields.json"_s));
+    if (!parsed.sidecar)
+        QFAIL("the unknown-fields fixture was rejected");
+    const auto *arrow = std::get_if<ArrowShape>(&parsed.sidecar->record.annotation.shapes.at(0));
+    QVERIFY(arrow);
+    QCOMPARE(arrow->unknownFields, QJsonObject({ { u"futureHeadStyle"_s, u"open"_s } }));
+
+    const QJsonObject written = jsonObjectOf(
+            SidecarCodec::serialize(parsed.sidecar->record, parsed.sidecar->preserved));
+    const QJsonObject shape = written.value(u"shapes"_s).toArray().at(0).toObject();
+    QCOMPARE(shape.value(u"futureHeadStyle"_s).toString(), u"open"_s);
+    QCOMPARE(shape.value(u"type"_s).toString(), u"arrow"_s);
+}
+
+void TestSidecarCodec::readsNewerSchemaAndKeepsIt()
+{
+    const QByteArray fixture = readFixture(u"schema2-newer.json"_s);
+    const ParseResult parsed = SidecarCodec::parse(fixture);
+    if (!parsed.sidecar)
+        QFAIL(qPrintable(u"the newer-schema fixture was rejected at "_s + parsed.errorField));
+    QVERIFY(parsed.isOk());
+    QCOMPARE(parsed.sidecar->preserved.schema, 2);
+    QCOMPARE(parsed.sidecar->record.note, u"Written by a newer build"_s);
+    QVERIFY(parsed.sidecar->record.annotation.hasUnsupportedShapes());
+
+    const QByteArray written =
+            SidecarCodec::serialize(parsed.sidecar->record, parsed.sidecar->preserved);
+    QVERIFY2(written.contains("\\"schema\\": 2"), written.constData());
+    const QJsonObject before = jsonObjectOf(fixture);
+    const QJsonObject after = jsonObjectOf(written);
+    verifyUnknownKeysSurvive(before, after);
+    if (QTest::currentTestFailed())
+        return;
+    QCOMPARE(compactText(after.value(u"futureField"_s)), R"([{"x":1}])"_ba);
+    QCOMPARE(compactText(after.value(u"shapes"_s).toArray().at(0)),
+             compactText(before.value(u"shapes"_s).toArray().at(0)));
+
+    const ParseResult reparsed = SidecarCodec::parse(written);
+    if (!reparsed.sidecar)
+        QFAIL("the rewritten sidecar was rejected");
+    QCOMPARE(reparsed.sidecar->preserved.schema, 2);
+}
+
+void TestSidecarCodec::everyFixtureSurvivesRewrite()
+{
+    // The test enumerates the fixture directory instead of naming fixtures, so
+    // that a fixture added by a later tranche is covered without a test change.
+    const QStringList fixtures = QDir(fixturesDir()).entryList({ u"*.json"_s }, QDir::Files);
+    QVERIFY2(fixtures.size() >= 8, qPrintable(fixtures.join(u", "_s)));
+    for (const QString &fixture : fixtures) {
+        const QByteArray bytes = readFixture(fixture);
+        const ParseResult parsed = SidecarCodec::parse(bytes);
+        if (!parsed.sidecar)
+            QFAIL(qPrintable(fixture + u" was rejected at "_s + parsed.errorField));
+        const QByteArray written =
+                SidecarCodec::serialize(parsed.sidecar->record, parsed.sidecar->preserved);
+        const ParseResult reparsed = SidecarCodec::parse(written);
+        if (!reparsed.sidecar)
+            QFAIL(qPrintable(fixture + u" was rejected after a rewrite at "_s
+                             + reparsed.errorField));
+        QVERIFY2(reparsed.sidecar->record == parsed.sidecar->record, qPrintable(fixture));
+        QCOMPARE(reparsed.sidecar->preserved.schema, parsed.sidecar->preserved.schema);
+        verifyUnknownKeysSurvive(jsonObjectOf(bytes), jsonObjectOf(written));
+        if (QTest::currentTestFailed())
+            QFAIL(qPrintable(fixture + u" lost an unknown field"_s));
+    }
+}
+
+QTEST_GUILESS_MAIN(TestSidecarCodec)'''
+assert t.count(body_old)==1; t=t.replace(body_old,body_new)
+t=t.replace("#include <QColor>\n","#include <QColor>\n#include <QDir>\n")
+p.write_text(t,encoding='utf-8',newline='\n')
+EOF
+grep -n '"naïve\|schema\\\\": 2\|u"naïve' tests/core/tst_SidecarCodec.cpp
+[83] 2026-12-14T04:41:37.202Z Bash: grep -n 'written.contains' tests/core/tst_SidecarCodec.cpp
+[84] 2026-12-14T04:41:41.977Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i tests/core/tst_SidecarCodec.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[85] 2026-12-14T04:43:09.109Z Bash: mkdir -p /d/Research/Eidetic/src/platform/fake /d/Research/Eidetic/tests/platform /d/Research/Eidetic/tests/checks/fixtures/cmake-link/rejects-platform-private-widgets && echo ok
+[86] 2026-12-14T04:43:57.666Z Bash: cat > src/platform/CMakeLists.txt <<'EOF'
+# Static library of the platform interfaces declared in src/platform/
+# (tasking decision S04). It is STATIC because HotkeyService and
+# ClipboardWatcher declare Qt signals, and AUTOMOC compiles their meta-object
+# code into this library. Its link set is Qt6::Core and Qt6::Gui only
+# (eidetic_assert_core_link_set in cmake/EideticLinkPolicy.cmake). It does not
+# link eidetic_core: the interface sources reference no HotkeyBinding symbol.
+add_library(eidetic_platform STATIC
+    ClipboardWatcher.cpp
+    ClipboardWatcher.h
+    HotkeyService.cpp
+    HotkeyService.h
+    ScreenGrabber.cpp
+    ScreenGrabber.h
+    ShellServices.cpp
+    ShellServices.h
+    WindowEnumerator.cpp
+    WindowEnumerator.h
+)
+target_include_directories(eidetic_platform PUBLIC ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(eidetic_platform PUBLIC Qt6::Core Qt6::Gui)
+eidetic_apply_project_options(eidetic_platform)
+EOF
+python - <<'EOF'
+import pathlib
+p=pathlib.Path('CMakeLists.txt'); t=p.read_text()
+old="""# ON configures only eidetic_core, eidetic_platform, their tests, and the
+# CMake link-policy self-tests (the macos-core preset, CI gate G6)."""
+new="""# ON configures only eidetic_core, eidetic_platform, eidetic_platform_fake,
+# the core tests, the platform tests, and the CMake link-policy self-tests
+# (the macos-core preset, CI gate G6)."""
+assert t.count(old)==1; p.write_text(t.replace(old,new),newline='\n')
+p=pathlib.Path('tests/checks/CMakeLists.txt'); t=p.read_text()
+old="""eidetic_add_link_policy_test(qt_link_policy_rejects_static_qt"""
+new="""# eidetic_platform is STATIC, so it can hold a PRIVATE link that its
+# interface does not show; this fixture proves that LINK_LIBRARIES is read.
+eidetic_add_link_policy_test(core_link_policy_rejects_platform_private_widgets
+    rejects-platform-private-widgets
+    "eidetic_platform links a forbidden library: Qt6::Widgets")
+eidetic_add_link_policy_test(qt_link_policy_rejects_static_qt"""
+assert t.count(old)==1; p.write_text(t.replace(old,new),newline='\n')
+EOF
+F=tests/checks/fixtures/cmake-link; cp $F/rejects-platform-widgets/stub.cpp $F/rejects-platform-private-widgets/stub.cpp
+sed -e 's/project(rejects_platform_widgets LANGUAGES CXX)/project(rejects_platform_private_widgets LANGUAGES CXX)/' \
+    -e 's/^add_library(eidetic_platform INTERFACE)$/add_library(eidetic_platform STATIC stub.cpp)/' \
+    -e 's/^target_link_libraries(eidetic_platform INTERFACE Qt6::Core Qt6::Gui Qt6::Widgets)$/target_link_libraries(eidetic_platform PUBLIC Qt6::Core Qt6::Gui PRIVATE Qt6::Widgets)/' \
+    $F/rejects-platform-widgets/CMakeLists.txt > $F/rejects-platform-private-widgets/CMakeLists.txt
+diff $F/rejects-platform-widgets/CMakeLists.txt $F/rejects-platform-private-widgets/CMakeLists.txt; git diff CMakeLists.txt tests/checks/CMakeLists.txt | cat
+[87] 2026-12-14T04:44:11.031Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i (Get-ChildItem src\platform\*.h, src\platform\*.cpp | ForEach-Object FullName)
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[88] 2026-12-14T04:47:24.572Z Bash: cd /d/Research/Eidetic/tests/platform && python - <<'EOF'
+import pathlib
+def sub(f,pairs):
+    p=pathlib.Path(f); t=p.read_text(encoding='utf-8')
+    for o,n in pairs:
+        assert t.count(o)==1,(f,o); t=t.replace(o,n)
+    p.write_text(t,encoding='utf-8',newline='\n')
+sub('tst_FakeShellServices.cpp',[("QCOMPARE(shell.foregroundWindow(), quintptr(0));","QCOMPARE(shell.foregroundWindow(), static_cast<quintptr>(0));"),
+ ("QCOMPARE(shell.foregroundWindow(), quintptr(0xBEEF));","QCOMPARE(shell.foregroundWindow(), static_cast<quintptr>(0xBEEF));")])
+sub('tst_FakeScreenGrabber.cpp',[("    (void)grabber.grabFrozenFrame();\n    (void)grabber.grabFrozenFrame();\n","    QVERIFY(!grabber.grabFrozenFrame().has_value());\n    QVERIFY(!grabber.grabFrozenFrame().has_value());\n")])
+sub('tst_FakeWindowEnumerator.cpp',[("    (void)enumerator.snapshotWindows();\n","    QVERIFY(enumerator.snapshotWindows().isEmpty());\n")])
+EOF
+cd /d/Research/Eidetic && cat > src/platform/fake/CMakeLists.txt <<'EOF'
+# Test fakes of the platform interfaces in src/platform/ (tasking decision
+# K09). Tests link this library; no product target links it.
+add_library(eidetic_platform_fake STATIC
+    FakeClipboardWatcher.cpp
+    FakeClipboardWatcher.h
+    FakeHotkeyService.cpp
+    FakeHotkeyService.h
+    FakeScreenGrabber.cpp
+    FakeScreenGrabber.h
+    FakeShellServices.cpp
+    FakeShellServices.h
+    FakeWindowEnumerator.cpp
+    FakeWindowEnumerator.h
+)
+target_link_libraries(eidetic_platform_fake PUBLIC eidetic_platform eidetic_core)
+eidetic_apply_project_options(eidetic_platform_fake)
+EOF
+cat > tests/platform/CMakeLists.txt <<'EOF'
+# Tests of the platform fakes in src/platform/fake/. They run in every
+# configuration, including EIDETIC_CORE_ONLY (CI gate G6).
+foreach(test_name IN ITEMS
+        tst_FakeClipboardWatcher
+        tst_FakeHotkeyService
+        tst_FakeScreenGrabber
+        tst_FakeShellServices
+        tst_FakeWindowEnumerator)
+    eidetic_add_qt_test(
+        NAME ${test_name}
+        SOURCES ${test_name}.cpp
+        LIBRARIES eidetic_platform_fake
+    )
+endforeach()
+EOF
+python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/CMakeLists.txt'); t=p.read_text()
+o="add_subdirectory(core)\nadd_subdirectory(platform)\n"; n="add_subdirectory(core)\nadd_subdirectory(platform)\nadd_subdirectory(platform/fake)\n"
+assert t.count(o)==1; p.write_text(t.replace(o,n),newline='\n')
+p=pathlib.Path('tests/CMakeLists.txt'); t=p.read_text()
+o="add_subdirectory(core)\n"; n="add_subdirectory(core)\nadd_subdirectory(platform)\n"
+assert t.count(o)==1; p.write_text(t.replace(o,n),newline='\n')
+EOF
+cat src/CMakeLists.txt tests/CMakeLists.txt | head -8
+[89] 2026-12-14T04:47:30.324Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i (Get-ChildItem src\platform\fake\*.h, src\platform\fake\*.cpp, tests\platform\*.cpp | ForEach-Object FullName)
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[90] 2026-12-14T04:48:38.777Z Bash: cd /d/Research/Eidetic/.workflow-docs/202612112308_eidetic-windows-v1 && git show docs/tranche-01-report:.workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--completion-report-1.md | sed -n '400,480p'
+[91] 2026-12-14T04:48:42.888Z Bash: cd /d/Research/Eidetic && MSYS_NO_PATHCONV=1 git show "docs/tranche-01-report:.workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--completion-report-1.md" > "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/t1-report-pr2.md" && sed -n '1,30p;400,480p' "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/t1-report-pr2.md"
+[92] 2026-12-14T04:49:19.083Z PowerShell: $fresh = 'C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\fresh'
+if (Test-Path $fresh) { Remove-Item -Recurse -Force $fresh -Confirm:$false }
+robocopy d:\Research\Eidetic $fresh /E /XD build .venv .git __pycache__ /NFL /NDL /NJH /NP | Select-Object -Last 8
+"robocopy exit $LASTEXITCODE"
+Get-ChildItem $fresh -Force | Select-Object -ExpandProperty Name
+[93] 2026-12-14T04:49:36.350Z PowerShell: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\fresh-run.ps1
+[94] 2026-12-14T04:49:43.529Z Bash: echo "--- 3 R03 names"; git grep --untracked -n -E "settings\.ini|index\.sqlite|layout-version|cache/thumbnails" -- src; echo "--- 4 .value( in Settings.cpp"; git grep --untracked -n -F ".value(" -- src/core/Settings.cpp; echo "--- 5 QJsonDocument|QFile|QSaveFile"; git grep --untracked -n -E "QJsonDocument|QFile|QSaveFile" -- src; echo "--- 5b word-bounded QFile|QSaveFile"; git grep --untracked -n -E "\bQFile\b|QSaveFile" -- src; echo "exit=$?"; echo "--- 6 dispatch"; awk '/^QJsonObject migrateForward/,/^}/' src/core/SidecarCodec.cpp | grep -n "case\|default\|switch"; echo "--- 7 Win32 tokens"; git grep --untracked -n -E "HWND|UINT|DWORD|windows\.h|Q_OS_WIN" -- src/core src/platform tests/core tests/platform; echo "exit=$?"
+[95] 2026-12-14T04:50:00.810Z Bash: python - <<'EOF'
+import pathlib
+def sub(f,pairs):
+    p=pathlib.Path(f); t=p.read_text(encoding='utf-8')
+    for o,n in pairs:
+        assert t.count(o)==1,(f,o); t=t.replace(o,n)
+    p.write_text(t,encoding='utf-8',newline='\n')
+sub('src/core/DataRoot.h',[("    // <root>/settings.ini\n","    // The settings file of the R03 layout.\n"),
+ ("    // <root>/captures\n","    // The folder of captures.\n"),
+ ("    // <root>/index/index.sqlite\n","    // The index file.\n"),
+ ("    // <root>/cache/thumbnails\n","    // The thumbnail cache folder.\n"),
+ ("    // <root>/temp\n","    // The folder of temporary files.\n"),
+ ("    // <root>/logs\n","    // The folder of log files.\n"),
+ ("    // <root>/layout-version\n","    // The file that holds the data-folder layout version.\n")])
+sub('src/core/Settings.h',[("// The file is <data root>/settings.ini in INI format.","// The file is DataRoot::settingsFilePath(), in INI format.")])
+sub('src/core/SidecarCodec.cpp',[("""    switch (schema) {
+    case 1:
+        break;
+    default:
+        Q_ASSERT(schema > SidecarCodec::currentSchema);
+        break;
+    }
+    return object;""","""    switch (schema) {
+    case 1:
+        break;
+    }
+    return object;""")])
+EOF
+git grep --untracked -n -E "settings\.ini|index\.sqlite|layout-version|cache/thumbnails" -- src
+[96] 2026-12-14T04:50:41.078Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad" && python - <<'EOF'
+import pathlib
+p=pathlib.Path('probes.py'); t=p.read_text(encoding='utf-8')
+old='''     [(" || isModifierKey(key))", ")")],'''
+new='''     [("    return std::ranges::find(modifierKeys, key) != modifierKeys.end();",
+       "    Q_UNUSED(key);\\n    return false;")],'''
+assert t.count(old)==1; p.write_text(t.replace(old,new),encoding='utf-8')
+EOF
+grep -n "Q_UNUSED(key)" probes.py
+[97] 2026-12-14T04:50:50.160Z Bash: ls -la "C:/Users/brend/.claude/projects/d--Research-Eidetic/" | head; ls -la "C:/Users/brend/.claude/projects/d--Research-Eidetic/31162527-49b9-4dc8-acb2-df0d63856f54.jsonl" 2>&1
+[98] 2026-12-14T04:50:57.832Z Bash: sha256sum STYLE-architecture.md STYLE-verification.md STYLE-workflow-docs.md STYLE-workflow-vocabulary.md STYLE-upstream-contracts.md STYLE-agent-handoffs.md STYLE-agent-language.md STYLE-writing.md STYLE-docs.md STYLE-git.md Docs/eidetic-features.md STYLE-vocabulary.md STYLE-cpp.md .clang-tidy .clang-format && git diff --stat a03374c -- STYLE-vocabulary.md STYLE-cpp.md Docs .clang-tidy .clang-format tools cmake .github src/platform/win && git status --short | head -80
+[99] 2026-12-14T04:51:09.396Z Bash: L="C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/fresh-run.log"; until grep -q "README section: Build and test" "$L" 2>/dev/null || grep -q "fresh run finished" "$L" 2>/dev/null; do sleep 5; done; cat "$L"
+[100] 2026-12-14T04:54:27.935Z Bash: cat "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/fresh-run.log"
+[101] 2026-12-14T04:54:33.286Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/DataRoot.h src/core/Settings.h src/core/SidecarCodec.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[102] 2026-12-14T04:57:42.784Z Bash: python - <<'EOF'
+import pathlib
+p=pathlib.Path('src/core/SidecarCodec.cpp'); t=p.read_text(encoding='utf-8')
+o="""    switch (schema) {
+    case 1:
+        break;
+    }
+    return object;"""
+n="""    switch (schema) {
+    case 1:
+        break;
+    default:
+        // clang-tidy bugprone-switch-missing-default-case requires this label;
+        // it holds no migration step.
+        Q_ASSERT(schema > SidecarCodec::currentSchema);
+        break;
+    }
+    return object;"""
+assert t.count(o)==1; p.write_text(t.replace(o,n),encoding='utf-8',newline='\n')
+EOF
+awk '/^QJsonObject migrateForward/,/^}/' src/core/SidecarCodec.cpp
+[103] 2026-12-14T04:57:44.723Z PowerShell: Set-Location d:\Research\Eidetic
+& .venv\Scripts\clang-format.exe -i src/core/SidecarCodec.cpp
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\tc.ps1 -Part all 2>&1 | Where-Object { $_ -cnotmatch 'Passed|^-- |^-+$|RemoteException|NativeCommandError|^At line|^\+ |CategoryInfo|FullyQualified|^ *$' }
+[104] 2026-12-14T04:59:10.136Z PowerShell: Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1 | Out-Null
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+python C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\probes.py 2>&1 | ForEach-Object { "$_" } | Select-Object -Last 20
+[105] 2026-12-14T05:00:43.302Z PowerShell: Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1 | Out-Null
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+$co = 'C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\co'
+cmake -S . -B $co -G Ninja -DCMAKE_BUILD_TYPE=Release -DEIDETIC_CORE_ONLY=ON -DCMAKE_CXX_COMPILER=cl 2>&1 | Select-Object -Last 1; "configure exit $LASTEXITCODE"
+cmake --build $co 2>&1 | Select-String 'error|warning|FAILED'; "build exit $LASTEXITCODE"
+ctest --test-dir $co 2>&1 | Select-String -Pattern 'Test +#|tests passed|tests failed'; "ctest exit $LASTEXITCODE"
+[106] 2026-12-14T05:01:18.196Z PowerShell: $fresh = 'C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\fresh'
+$log1 = 'C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\fresh-run.log'
+Copy-Item $log1 ($log1 -replace 'fresh-run.log','fresh-run-1.log') -Force
+Remove-Item -Recurse -Force $fresh -Confirm:$false
+robocopy d:\Research\Eidetic $fresh /E /XD build .venv .git __pycache__ /NFL /NDL /NJH /NJS /NP | Out-Null
+"robocopy exit $LASTEXITCODE"
+Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\Users\brend\AppData\Local\Temp\claude\s\642583959179\scratchpad\fresh-run.ps1' -WindowStyle Hidden
+"started"
+[107] 2026-12-14T05:01:32.081Z Bash: O="C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/testout"; cd /d/Research/Eidetic/build/windows-msvc-x64-debug && export PATH="/c/Qt/6.12.1/msvc2022_64/bin:$PATH" QT_QPA_PLATFORM=offscreen && for t in tst_CaptureId tst_UtcTimestamp tst_HotkeyBinding tst_DataLocation tst_Settings tst_Annotation tst_SidecarCodec tst_FakeClipboardWatcher tst_FakeHotkeyService tst_FakeScreenGrabber tst_FakeShellServices tst_FakeWindowEnumerator; do ./$t.exe -o "$O/$t.txt,txt" >/dev/null 2>&1; echo "$t $(grep -E '^Totals' $O/$t.txt)"; done; cd /d/Research/Eidetic && git status --short | wc -l; git diff --stat | tail -1
+[108] 2026-12-14T05:01:52.356Z Bash: git ls-files .workflow-docs; git check-ignore -v .workflow-docs/202612112308_eidetic-windows-v1/03-02_tranche-02--tasking-1.md; grep -n 'eol\|\\r\\n' "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/qt/qsettings.cpp" | head -5
+[109] 2026-12-14T05:01:59.799Z Bash: L="C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/fresh-run.log"; until grep -q "fresh run finished" "$L" 2>/dev/null; do sleep 10; done; grep -E "exit |tests passed|checked|present|Total Tests|VCINSTALLDIR|Successfully installed|Finished installation$|started|finished" "$L"
+[110] 2026-12-14T05:04:09.477Z Bash: grep -c "^static_assert" tests/core/tst_DataLocation.cpp; awk '/reportsEachInvalidValue_data\(\)$/,/^}/' tests/core/tst_SidecarCodec.cpp | grep -c "QTest::newRow"; grep -rc "NOLINTNEXTLINE(readability-identifier-naming)" tests | grep -v ":0"; grep -rho "NOLINT" src tests --include=*.cpp --include=*.h | wc -l; grep -c "failOnWarning" tests/core/tst_Settings.cpp
+[111] 2026-12-14T05:04:14.571Z Bash: R=.workflow-docs/202612112308_eidetic-windows-v1/03-02_tranche-02--completion-report-1.md && python - "$R" <<'EOF'
+import sys,pathlib
+p=pathlib.Path(sys.argv[1]); t=p.read_text(encoding='utf-8')
+for o,n in [("Four `static_assert` lines plus two more in `tst_DataLocation.cpp`","Five `static_assert` lines in `tst_DataLocation.cpp`, including the two that LK-03 names"),
+            ("`reportsEachInvalidValue` (35 rows)","`reportsEachInvalidValue` (34 rows)"),
+            ("Each of the 12 data-function declarations","Each of the 11 data-function declarations")]:
+    assert t.count(o)==1,o; t=t.replace(o,n)
+p.write_text(t,encoding='utf-8',newline='\n')
+EOF
+echo ok
+[112] 2026-12-14T05:04:27.895Z Bash: L="C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/fresh-run.log"; until grep -q "fresh run finished" "$L" 2>/dev/null; do sleep 10; done; echo done
+[113] 2026-12-14T05:05:31.449Z Bash: sed -n '39,55p' "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/fresh-run.log"
+[114] 2026-12-14T05:05:38.371Z Bash: R=.workflow-docs/202612112308_eidetic-windows-v1/03-02_tranche-02--completion-report-1.md && python - "$R" <<'EOF'
+import sys,pathlib
+p=pathlib.Path(sys.argv[1]); t=p.read_text(encoding='utf-8')
+o="Run 2 (copy of the final tree): FRESH-RUN-2-PLACEHOLDER"
+n="""Run 2 (copy of the final source tree, taken after the last source edit at
+2026-12-13T21:01 local time): every command exited 0, with the same output
+as run 1. Setup installed the same five pinned tools and Qt 6.12.1. Debug and
+Release `ctest` each passed 22 of 22. The six check commands reported the
+same file and translation-unit counts as run 1."""
+assert t.count(o)==1; p.write_text(t.replace(o,n),encoding='utf-8',newline='\n')
+EOF
+grep -c PLACEHOLDER $R
+[115] 2026-12-14T05:05:43.103Z Bash: python "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/command_log.py" "C:/Users/brend/.claude/projects/d--Research-Eidetic/31162527-49b9-4dc8-acb2-df0d63856f54.jsonl" ".workflow-docs/202612112308_eidetic-windows-v1/03-02_tranche-02--completion-report-1--command-log.txt" && git status --short | grep -v "^??" ; git log --oneline -1; git branch --show-current
+[116] 2026-12-14T05:05:52.480Z Bash: R=.workflow-docs/202612112308_eidetic-windows-v1/03-02_tranche-02--completion-report-1.md && python - "$R" <<'EOF'
+import sys,pathlib
+p=pathlib.Path(sys.argv[1]); t=p.read_text(encoding='utf-8')
+o="""timestamp. It contains no `git commit`, `git push`, `git switch`, `git
+checkout`, `git branch`, `git merge`, `git tag`, `gh pr create`, or `gh api`
+call with a method other than `GET`."""
+n="""timestamp (115 commands). It contains no `git add`, `git commit`, `git push`,
+`git switch`, `git checkout`, `git merge`, `git tag`, `git rebase`, `git reset`,
+`gh pr create`, or `gh api` call with a method other than `GET`. Its only
+`git branch` calls are `git branch -a` and `git branch --show-current`, which
+list branches and change none. The log ends before this report's last edit."""
+assert t.count(o)==1; p.write_text(t.replace(o,n),encoding='utf-8',newline='\n')
+EOF
+grep -n "115 commands" $R
+[117] 2026-12-14T05:06:00.224Z Bash: python "C:/Users/brend/AppData/Local/Temp/claude/s/642583959179/scratchpad/command_log.py" "C:/Users/brend/.claude/projects/d--Research-Eidetic/31162527-49b9-4dc8-acb2-df0d63856f54.jsonl" ".workflow-docs/202612112308_eidetic-windows-v1/03-02_tranche-02--completion-report-1--command-log.txt" && grep -c "branch --show-current" .workflow-docs/202612112308_eidetic-windows-v1/03-02_tranche-02--completion-report-1--command-log.txt

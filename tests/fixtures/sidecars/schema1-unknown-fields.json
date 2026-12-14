@@ -1,0 +1,48 @@
+{
+    "schema": 1,
+    "id": "20261212T101010Z-0a0b0c",
+    "createdAt": "2026-12-12T10:10:10.010Z",
+    "lastCapturedAt": "2026-12-12T11:11:11.011Z",
+    "width": 1024,
+    "height": 768,
+    "contentHash": "sha256:c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+    "origin": "eidetic",
+    "captureMode": "region",
+    "recovered": false,
+    "tags": ["report"],
+    "pinned": true,
+    "note": "Fields from a newer build",
+    "futureString": "naïve \"quoted\" \\ text",
+    "futureInteger": 9007199254740993,
+    "futureMaxInteger": 9223372036854775807,
+    "futureNegative": -42,
+    "futureDouble": 0.1,
+    "futureBool": true,
+    "futureNull": null,
+    "futureEmptyObject": {},
+    "futureEmptyArray": [],
+    "futureNested": {"a": [1, {"b": "c"}], "d": 2.5},
+    "shapes": [
+        {
+            "type": "arrow",
+            "id": "s1",
+            "color": "#E53935FF",
+            "strokeWidth": 3,
+            "from": [100.5, 200.25],
+            "to": [300.0, 400.125],
+            "futureHeadStyle": "open"
+        },
+        {
+            "type": "callout",
+            "id": "s2",
+            "anchor": [5, 5],
+            "text": "later"
+        },
+        {
+            "type": "pixelate",
+            "id": "s3",
+            "rect": [10.0, 20.0, 160.0, 32.0],
+            "blockSize": 16
+        }
+    ]
+}

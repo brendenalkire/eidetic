@@ -38,5 +38,10 @@ eidetic_add_link_policy_test(core_link_policy_rejects_link_options rejects-link-
     "eidetic_core sets link options")
 eidetic_add_link_policy_test(core_link_policy_rejects_platform_widgets rejects-platform-widgets
     "eidetic_platform links a forbidden library: Qt6::Widgets")
+# eidetic_platform is STATIC, so it can hold a PRIVATE link that its
+# interface does not show; this fixture proves that LINK_LIBRARIES is read.
+eidetic_add_link_policy_test(core_link_policy_rejects_platform_private_widgets
+    rejects-platform-private-widgets
+    "eidetic_platform links a forbidden library: Qt6::Widgets")
 eidetic_add_link_policy_test(qt_link_policy_rejects_static_qt rejects-static-qt
     "Qt target Qt6::Core is STATIC_LIBRARY; Qt must be linked dynamically")
