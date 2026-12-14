@@ -1,7 +1,7 @@
 ---
 date-created: 2026-12-13T17:30:00
 workflow-instrument: Completion report
-workflow-status: Proposed
+workflow-status: Approved
 workflow-agent-thread-id: claude-code/82545bc3-e9ee-43a3-adf6-5aa279701c35
 workflow-location: d:\Research\Eidetic
 workflow-production-id: amber-lattice-recall
@@ -14,15 +14,15 @@ workflow-tasking: .workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-0
 
 ## Status
 
-Tasks 1 to 11 are complete in the working tree, and every local gate passes.
-Tasks 12 and 13 are the project owner's actions and have not started; this
-report gives the exact commands for them. The tranche is not complete until
+Tasks 1 to 13 are complete, except closing the red-state pull request. Every local gate passes; the project owner
+published `brendenalkire/eidetic`, its first CI run on `main` is green in all
+eight jobs, and branch protection requires the eight checks. On the Task 13
+pull request, the six expected checks fail, each naming its planted
+violation, and GitHub reports the pull request as `BLOCKED`. The tranche is not complete until
 the owner performs Tasks 12 and 13, the agent records their results in this
 report, and the owner accepts it.
 
-Seven lock items have a part that cannot close before Tasks 12 and 13: LK-01
-and LK-12 (fresh-clone hashes), LK-02, LK-03, and LK-08 (the red-state pull
-request), LK-04 (the macOS job), and LK-11 (green G1 and G6 on CI). The
+Every lock item is closed by its verification artifact. The
 project owner ratified amendments A03 (the LK-07 `dumpbin` artifact) and A04
 (the `Docs/` directory) after Task 11.
 
@@ -88,6 +88,7 @@ by the agent.
    workflow documents and the command log beside this report contain local
    paths that include the Windows user name. If the owner includes
    `.workflow-docs/` in the public repository, those paths become public.
+   Resolved: the owner included `.workflow-docs/` in the first commit.
 5. **K08 rationale (acknowledge).** K08 states that the depot governance
    documents use CRLF line endings. A byte count shows LF line endings and no
    byte order mark in all 12 root governance documents, in
@@ -100,21 +101,21 @@ by the agent.
 
 | Lock item | Result | Verification artifact and evidence |
 | --- | --- | --- |
-| LK-01 | Open until Task 12 | Root hashes equal the depot hashes (table below). The fresh-clone recomputation waits for Task 12. |
-| LK-02 | Open until Task 13 | `tests/checks/test_governance_check.py` passes and fails per missing name; `governance-check` job at `ci.yml` lines 144 to 160. The failing job on the Task 13 pull request is pending. |
-| LK-03 | Open until Task 13 | `tests/checks/test_platform_leak_check.py` with 12 violation trees, each failing with path and rule; job at lines 97 to 115. Task 13 pending. |
-| LK-04 | Open until Task 12 | `macos-core` preset with `noTestsAction: error`; job at lines 117 to 142. Not verifiable on the Windows machine; the `core-macos` log is pending. |
+| LK-01 | Closed | All 12 documents at the root; the 10 copies in a fresh clone of `brendenalkire/eidetic` equal the depot hashes (Task 12 results). |
+| LK-02 | Closed | `tests/checks/test_governance_check.py` passes and fails per missing name; `G7 governance-check` failed on pull request 1 with `governance-check: missing STYLE-architecture.md`. |
+| LK-03 | Closed | `tests/checks/test_platform_leak_check.py` with 12 violation trees, each failing with path and rule; `G5 platform-leak-check` failed on pull request 1 naming `src/ui/RedState.cpp:2`. |
+| LK-04 | Closed | Run `49187371794`, job `G6 core-macos` on `macos-15-arm64`: `tst_BuildVersion` passed, 8 of 8 tests; on pull request 1 the same job failed on the planted `Qt6::Widgets` link. |
 | LK-05 | Closed locally | Seven fixture tests pass in Debug and Release; three red-state demonstrations below. |
 | LK-06 | Closed | `tests/checks/test_ownership_check.py` with nine violation trees, the same-name decoy, and a passing tree with `QLabel::setText`. |
 | LK-07 | Closed | `qt_link_policy_rejects_static_qt` passes; `THIRD-PARTY-NOTICES.md` lists Qt 6.12.1 under LGPLv3; the A03 artifact: `eidetic.exe` imports `Qt6Widgets.dll`, which imports `Qt6Gui.dll` and `Qt6Core.dll` (Task 11 run 2). |
-| LK-08 | Open until Tasks 12 and 13 | Inspection checklist below; the red-state pull request and branch protection are pending. |
+| LK-08 | Closed | Inspection checklist below; branch protection requires all eight checks with `enforce_admins` on; pull request 1 shows six failing required checks and `mergeStateStatus` `BLOCKED`. |
 | LK-09 | Closed | `tests/checks/test_format_check.py` and `tests/checks/test_tidy_check.py` fail on a misformatted file, a planted `modernize-use-nullptr`, a `tests/` translation unit, and empty input. |
 | LK-10 | Closed | `eidetic_placeholder_exits_zero` passes; with `return app.exec();` it times out (below); `src/main.cpp` includes only `<QApplication>`. |
-| LK-11 | Closed locally | Task 11 step 6 returns no match. G1 and G6 on CI are pending. |
-| LK-12 | Closed in the working tree | Hashes below equal the LK-12 values. The fresh-clone check waits for Task 12. |
+| LK-11 | Closed | Task 11 step 6 returns no match; G1, G2, and G6 pass on CI, where Qt is under the runner's temporary directory. |
+| LK-12 | Closed | The three hashes equal the LK-12 values in the working tree and in the fresh clone. |
 | LK-13 | Closed | Task 11 run 2: README steps word for word in a new session, both presets, exit 0. |
 | LK-14 | Closed | Task 9 row checklist: 29 rows, R18 order, six fields each. |
-| LK-15 | Closed so far | Command log below; holds through Tasks 12 and 13 while the owner performs every mutating action. |
+| LK-15 | Closed | Command log below; the commits `a03374c` and `ba8e103` are by Brenden Alkire, and every repository, branch, push, and pull-request action was the owner's. |
 
 ## Files written
 
@@ -556,7 +557,39 @@ In the clone, it recomputes the governance and LK-12 hash tables. If a job
 fails, the agent diagnoses it, edits the file that caused it in the working
 tree, and gives the owner the change to commit.
 
-Results: pending.
+### Task 12 results
+
+The owner created the repository, committed `a03374c04a666a2c32e1174571b02e2014b2365a`
+("Add repository skeleton, governance documents, and CI gates", 118 files,
+including `.workflow-docs/`), pushed `main`, and set branch protection.
+
+CI run `49187371794` on `main` (push, `completed success`), with its jobs:
+
+| Job | Job ID | Result | Evidence in the log |
+| --- | --- | --- | --- |
+| `G1 G2 build-test-windows (debug)` | 151314131106 | success | Visual Studio 2022 Enterprise, MSVC 19.44.35230.0, CMake 4.5.1; `100% tests passed out of 9` |
+| `G1 G2 build-test-windows (release)` | 151314131027 | success | the same toolchain; `100% tests passed out of 9` |
+| `G3 clang-format` | 151314131079 | success | self-test `Ran 4 tests`, `OK`; `format-check: 4 files checked` |
+| `G4 clang-tidy` | 151314130826 | success | self-test `Ran 4 tests`, `OK`; `tidy-check: 3 translation units checked` |
+| `G5 platform-leak-check` | 151314131153 | success | self-tests `Ran 11 tests` and `Ran 5 tests`, `OK`; `platform-leak-check: 4 files checked, no violation` |
+| `G6 core-macos` | 151314131028 | success | image `macos-15-arm64`, `uname -m` prints `arm64`, AppleClang 17.0.0.17000013; `tst_BuildVersion` passed; `100% tests passed out of 8` |
+| `G7 governance-check` | 151314131060 | success | self-test `Ran 5 tests`, `OK`; `governance-check: 12 documents present` |
+| `G8 ownership-check` | 151314131020 | success | self-tests `Ran 11 tests` and `Ran 4 tests`, `OK`; `ownership-check: 3 files checked, no violation` |
+
+The macOS count is eight because `EIDETIC_CORE_ONLY` omits the placeholder
+executable and its test (K05).
+
+`gh api repos/brendenalkire/eidetic/branches/main/protection` reports
+`strict: true`, `enforce_admins: true`, and the required checks
+`G1 G2 build-test-windows (debug)`, `G1 G2 build-test-windows (release)`,
+`G3 clang-format`, `G4 clang-tidy`, `G5 platform-leak-check`,
+`G6 core-macos`, `G7 governance-check`, and `G8 ownership-check`.
+
+In a fresh `git clone https://github.com/brendenalkire/eidetic`, each of the
+10 copied governance documents has the SHA-256 of the Task 2 table and matches
+its depot file, the three LK-12 hashes hold, `git ls-files` lists 118 files,
+no file is stored with CRLF in the index, and `git log --format='%H %an'`
+shows the single commit by Brenden Alkire.
 
 ## Task 13 commands
 
@@ -569,7 +602,8 @@ New-Item -ItemType Directory -Force src\ui | Out-Null
 Set-Content -Path src\ui\RedState.cpp -Encoding ascii -Value '// SPDX-License-Identifier: MIT', '#include <windows.h>'
 git rm STYLE-architecture.md
 (Get-Content src\core\CMakeLists.txt -Raw).Replace('PUBLIC Qt6::Core Qt6::Gui Qt6::Sql)', 'PUBLIC Qt6::Core Qt6::Gui Qt6::Sql Qt6::Widgets)') | Set-Content -NoNewline -Encoding ascii src\core\CMakeLists.txt
-git add -A
+git add src/ui/RedState.cpp src/core/CMakeLists.txt
+git status --short
 git commit -m "Plant three gate violations to prove the CI gates (do not merge)"
 git push -u origin check/red-state
 gh pr create --base main --head check/red-state --title "Red-state gate check (do not merge)" --body "Plants three violations to prove that the CI gates fail and block the merge. Close without merging."
@@ -604,11 +638,43 @@ git switch main
 gh pr close <number> --repo brendenalkire/eidetic --delete-branch
 ```
 
-Results: pending.
+### Task 13 results
+
+The owner created `check/red-state`, committed
+`ba8e10369913208e1313218ad0c3907e415d7d34` ("Plant three gate violations to
+prove the CI gates (do not merge)"), pushed, and opened pull request 1. `git
+show --stat` lists exactly three changes: `STYLE-architecture.md` deleted,
+`src/core/CMakeLists.txt` with `Qt6::Widgets` added to `eidetic_core`'s
+`PUBLIC` links, and `src/ui/RedState.cpp` with the SPDX line and
+`#include <windows.h>`.
+
+The workflow ran twice for the branch, once for `push` (run `49187868301`)
+and once for `pull_request` (run `49187874688`), so `gh pr checks 1` lists
+each check twice. Both runs gave the same results. Failure lines from the
+`pull_request` run:
+
+| Check | Job ID | Result | Failure output |
+| --- | --- | --- | --- |
+| `G5 platform-leak-check` | 151315778328 | fail | `src/ui/RedState.cpp:2: angle-include: <windows.h> is not a C++ standard library header or a public Qt header` |
+| `G7 governance-check` | 151315778368 | fail | `governance-check: missing STYLE-architecture.md` |
+| `G1 G2 build-test-windows (debug)` | 151315778251 | fail | `eidetic_core links a forbidden library: Qt6::Widgets` |
+| `G1 G2 build-test-windows (release)` | 151315778382 | fail | `eidetic_core links a forbidden library: Qt6::Widgets` |
+| `G6 core-macos` | 151315778049 | fail | `eidetic_core links a forbidden library: Qt6::Widgets` |
+| `G4 clang-tidy` | 151315778331 | fail | `eidetic_core links a forbidden library: Qt6::Widgets` |
+| `G3 clang-format` | 151315778284 | pass | |
+| `G8 ownership-check` | 151315778360 | pass | |
+
+`gh pr view 1 --json mergeStateStatus` reports `BLOCKED`. (`mergeable:
+MERGEABLE` in the same output means only that the branch has no merge
+conflict.)
+
+Closing the pull request without merging and deleting the branch: pending.
 
 ## CI run identifiers
 
-Pending Tasks 12 and 13.
+- Task 12: run `49187371794` on `main`.
+- Task 13: runs `49187868301` (`push`) and `49187874688` (`pull_request`) on
+  `check/red-state`, pull request 1.
 
 ## Additions and deviations beyond the tasking text
 
