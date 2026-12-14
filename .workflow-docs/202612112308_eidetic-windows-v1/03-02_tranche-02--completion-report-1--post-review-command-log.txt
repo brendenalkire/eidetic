@@ -91,3 +91,20 @@ After the owner approved the report (Task 12 walkthrough and the copy of A01 to 
 69. sed and grep over 03-01_tranche-01--tasking-1.md and 03-02_tranche-02--tasking-1.md (five commands; the last also greps this report)
 70. grep over this report and this log; sed over this report (twice)
 71. cat >> of this log (this block)
+
+After the owner's Task 12 commit e45d01f and pull request #3 (recording the CI run, 2026-12-14):
+
+72. git branch --show-current; git log --oneline -3; git status --short; gh pr list --head feature/tranche-02-core-domain-types --state all (read only)
+73. git show --stat and --name-only of HEAD; gh pr checks 3
+74. gh run list --branch feature/tranche-02-core-domain-types; gh pr checks 3 --watch --interval 60 in the background (exit 1: one failed check), then gh pr checks 3
+75. cat of that background command's output
+76. gh run view 49252512682 --log-failed
+77. gh run view 49252520585 --json (event, jobs); gh run view 49252520585 --log --job 151525895705 into scratch/g6-pr3.log; grep of the ctest lines
+78. grep over 03-01_tranche-01--completion-report-1.md; gh api GET repos/brendenalkire/eidetic/branches/main/protection/required_status_checks
+79. gh pr view 3 --json mergeStateStatus,mergeable,reviewDecision; grep over scratch/g6-pr3.log and both completion reports
+80. gh api GET repos/brendenalkire/eidetic/branches/main/protection; gh pr view 1 and gh pr view 2 --json
+81. grep over tests/CMakeLists.txt and tests/checks/CMakeLists.txt; gh pr view 2 --json files
+82. grep over tests/CMakeLists.txt, tests/checks/CMakeLists.txt, and CMakeLists.txt
+83. sed -n 1,30p CMakeLists.txt; grep over tests/core/CMakeLists.txt and this report
+84. grep and sed over this report
+85. cat >> of this log (this block)

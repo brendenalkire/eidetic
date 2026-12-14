@@ -14,13 +14,15 @@ workflow-tasking: .workflow-docs/202612112308_eidetic-windows-v1/03-02_tranche-0
 
 ## Status
 
-Tasks 1 to 11 are complete in the working tree, and every local gate passes
-(G1 to G5, G7, and G8). Task 12 is the project owner's action and has not
-started; this report gives the exact commands for it. Two lock items have a
-part that cannot close before Task 12: LK-17 (the G6 log on `macos-15`) and
-LK-20 (eight green required checks on the Task 12 pull request). The tranche
-is not complete until the owner performs Task 12, the agent records the CI
-run in this report, and the owner accepts it.
+Tasks 1 to 11 are complete, and every local gate passes (G1 to G5, G7, and
+G8). The project owner performed Task 12 on 2026-12-14 (commit `e45d01f`,
+pull request #3). The `pull_request` run 49252520585 passes all eight
+required checks, and its G6 log closes LK-17. In the `push` run
+49252512682, the Release job failed while installing Qt, before any build
+step; until the owner reruns that job and it passes, pull request #3 is
+`BLOCKED` by branch protection. "CI run identifiers" records both runs. The
+tranche is complete when that rerun passes and the owner accepts this
+report.
 
 The project owner had not created the branch
 `feature/tranche-02-core-domain-types` when execution began. The agent
@@ -38,7 +40,8 @@ in tasking decision K04: the K04 rules, applied literally, accept text of
 spaces only as the key `Qt::Key_Space`, while lock item LK-16 requires that
 text to be rejected.
 
-No agent ran a mutating git or `gh` command (LK-21). No file was committed.
+No agent ran a mutating git or `gh` command (LK-21). No agent committed a
+file; the project owner made the Task 12 commit and opened the pull request.
 
 After a code review of the working tree on 2026-12-13, the project owner
 authorized the repair of the defects that the review found. The repair is
@@ -282,11 +285,11 @@ its pull request 2 version, served as the structure of this report.
 | LK-13 | Closed locally | `keepsTagsAsWritten`; inspection 5 (`QJsonDocument` only in `SidecarCodec.cpp`; `QFile` and `QSaveFile` in `Settings.cpp` under A01) |
 | LK-14 | Closed locally | `everyFixtureSurvivesRewrite` (directory enumeration, 8 fixtures); probe P9 |
 | LK-15 | Closed locally, with a correction | `tst_CaptureId` functions named in LK-15 plus `generatesSuffixInRangeForSeveralSeeds`, `ordersSameSecondBySuffix`, `defaultIdIsNull`, `hashesEqualIdsEqually`. The second red-state repro does not fail; see "Upstream primary-source conclusions" |
-| LK-16 | Closed locally | `parsesShiftF11`, `writesCanonicalText`, `rejectsInvalidText` (nine rows), `fromCombinationRejectsKeypadModifier`, `roundTripsEveryAcceptedRow`, `everyAcceptedCombinationRoundTrips` and `acceptsPunctuationKeys` (A03); `tst_Settings::storesHotkeyBindingWithComma`; probes P10, P12, and P17. G6 run pending (Task 12) |
-| LK-17 | Open: G6 pending | Local: G5 passes; `core_link_policy_rejects_platform_private_widgets` and `core_link_policy_rejects_platform_widgets` pass; inspection 7 finds no Win32 token; an `EIDETIC_CORE_ONLY=ON` build on Windows registers and passes the five platform tests. The `macos-15` G6 log is the Task 12 artifact |
+| LK-16 | Closed | `parsesShiftF11`, `writesCanonicalText`, `rejectsInvalidText` (nine rows), `fromCombinationRejectsKeypadModifier`, `roundTripsEveryAcceptedRow`, `everyAcceptedCombinationRoundTrips` and `acceptsPunctuationKeys` (A03); `tst_Settings::storesHotkeyBindingWithComma`; probes P10, P12, and P17. G6: `tst_HotkeyBinding` and `tst_Settings` pass on `macos-15` (run 49252520585) |
+| LK-17 | Closed | Local: G5 passes; `core_link_policy_rejects_platform_private_widgets` and `core_link_policy_rejects_platform_widgets` pass; inspection 7 finds no Win32 token; an `EIDETIC_CORE_ONLY=ON` build on Windows registers and passes the five platform tests. CI: G6 `core-macos` (run 49252520585, job 151525895705, and run 49252512682, job 151525872040) passes 21 of 21 on `macos-15`, including the seven new core tests and the five platform tests; the lines are under "CI run identifiers" |
 | LK-18 | Closed locally | `keepsPreviousBindingOnConflict`, `emitsOnlyWhileWatching`, `failingModeReturnsFalseAndRecords`; each `tst_Fake*` test calls every interface function through an interface reference; probe P11 |
 | LK-19 | Closed | Hashes under "Governance document hashes"; `git diff a03374c` on the two edited files shows only the Task 1 hunks |
-| LK-20 | Open: CI pending | Local TC passes in the working tree and in two fresh copies, and after the post-review repair in fresh copy 3; `ctest -N` lists 22 tests: the nine Tranche 1 tests, 12 new Qt Test executables, and one new link-policy test |
+| LK-20 | Closed in CI; merge gate waits on one rerun | Local TC passes in the working tree and in two fresh copies, and after the post-review repair in fresh copy 3; `ctest -N` lists 22 tests: the nine Tranche 1 tests, 12 new Qt Test executables, and one new link-policy test. CI: the `pull_request` run 49252520585 on `e45d01f` passes all eight required checks. In the `push` run 49252512682, the Release job failed in the "Install Qt" step, before configure, and the other seven passed; pull request #3 stays `BLOCKED` until that job is rerun and passes (see "CI run identifiers") |
 | LK-21 | Closed for Tasks 1 to 11 and the post-review repair | The two command logs beside this report |
 
 ## Files written
@@ -619,7 +622,69 @@ agent changes only files in this tranche's scope and reruns TC.
 
 ## CI run identifiers
 
-Pending Task 12.
+The project owner performed Task 12 on 2026-12-14: commit
+`e45d01f7c73c0488c2f0d1cebb5242cab080d58b` on
+`feature/tranche-02-core-domain-types` (81 files, including the four
+Tranche 2 workflow documents), and
+[pull request #3](https://github.com/brendenalkire/eidetic/pull/3) against
+`main`. The push
+and the pull request each started a run of workflow `CI` on that commit.
+The agent read both with `gh pr checks`, `gh run view`, and `gh api` GET
+calls only.
+
+| Run | Event | Result |
+| --- | --- | --- |
+| [49252520585](https://github.com/brendenalkire/eidetic/actions/runs/49252520585) | `pull_request` | All eight required checks pass |
+| [49252512682](https://github.com/brendenalkire/eidetic/actions/runs/49252512682) | `push` | Seven pass; `G1 G2 build-test-windows (release)` fails in setup |
+
+Jobs of run 49252520585, all `success`: `G1 G2 build-test-windows (debug)`
+151525895976, `G1 G2 build-test-windows (release)` 151525895792,
+`G3 clang-format` 151525895610, `G4 clang-tidy` 151525895269,
+`G5 platform-leak-check` 151525895609, `G6 core-macos` 151525895705,
+`G7 governance-check` 151525895814, `G8 ownership-check` 151525895905.
+
+Failure in run 49252512682, job 151525872022: the step "Install Qt" ran
+`aqt install-qt windows desktop 6.12.1 win64_msvc2022_64` (aqtinstall
+`v3.3.1.dev180`, the Tranche 1 amendment A01 pin), and `py7zr` raised
+`OSError: [Errno 22] Invalid argument` while it wrote an extracted file; aqt
+exited 1 after 1 min 29 s. No CMake, build, or test step ran. The same job
+on the same commit passed in run 49252520585, and the Debug job, which runs
+the same install step, passed in both runs. The agent reads the failure as a
+transient runner or extraction fault, not a defect of this tranche, and
+changed no file for it; `.github/` and `tools/` are out of scope. Branch
+protection on `main` requires the eight check names, with no required
+review, so pull request #3 reports `mergeStateStatus: BLOCKED` while this
+failed check stands. The project owner reruns the failed job (GitHub
+"Re-run failed jobs", or `gh run rerun 49252512682 --failed --repo
+brendenalkire/eidetic`), which no agent may do (LK-21). If the rerun fails
+the same way, the install step becomes a finding for the tranche that owns
+`.github/` and `tools/requirements.txt`.
+
+G6 lines (run 49252520585, job 151525895705, `ctest --preset macos-core`
+on `macos-15`):
+
+```text
+ 2/21 Test  #2: tst_CaptureId .......................................   Passed    0.02 sec
+ 3/21 Test  #3: tst_UtcTimestamp ....................................   Passed    0.02 sec
+ 4/21 Test  #4: tst_HotkeyBinding ...................................   Passed    0.13 sec
+ 5/21 Test  #5: tst_DataLocation ....................................   Passed    0.02 sec
+ 6/21 Test  #6: tst_Settings ........................................   Passed    0.09 sec
+ 7/21 Test  #7: tst_Annotation ......................................   Passed    0.02 sec
+ 8/21 Test  #8: tst_SidecarCodec ....................................   Passed    0.03 sec
+ 9/21 Test  #9: tst_FakeClipboardWatcher ............................   Passed    0.02 sec
+10/21 Test #10: tst_FakeHotkeyService ...............................   Passed    0.02 sec
+11/21 Test #11: tst_FakeScreenGrabber ...............................   Passed    0.02 sec
+12/21 Test #12: tst_FakeShellServices ...............................   Passed    0.04 sec
+13/21 Test #13: tst_FakeWindowEnumerator ............................   Passed    0.02 sec
+20/21 Test #20: core_link_policy_rejects_platform_private_widgets ...   Passed    0.35 sec
+100% tests passed out of 21
+```
+
+The other nine of the 21 tests (`tst_BuildVersion` and seven Tranche 1
+link-policy tests, with `core_link_policy_rejects_platform_widgets` among
+them) also passed. The 21 tests are the count that the local
+`EIDETIC_CORE_ONLY=ON` build registered (Task 11 transcript). The `G6
+core-macos` job of run 49252512682 (151525872040) also passed.
 
 ## Additions and deviations beyond the tasking text
 
@@ -734,10 +799,12 @@ Two risks of the first version of this report are closed by the repair:
 - **QSettings key case.** INI keys are case-insensitive, so a hand-edited
   `Ingest/Enabled=true` is read as `ingest/enabled`. This matches Qt's
   documented behavior and turns ingest on only for the text `true`.
-- **macOS.** G6 has not run on this code. The Apple-only key-sequence branch
-  is covered by reading only, until Task 12. On macOS,
+- **macOS.** G6 passed on `macos-15` (run 49252520585), so `tst_HotkeyBinding`
+  exercises the Apple key-sequence branch there. On macOS,
   `rejectsDriveRelativeExecutableDir` runs the rows `C:bin` and `C:bin/`,
-  which are relative there, and not the Windows rooted-path rows.
+  which are relative there, and not the Windows rooted-path rows. G6 runs
+  `ctest` without per-function totals, so the log does not show the row
+  counts on macOS; it shows only that each executable passed.
 - **Inspection 5.** A later tranche that reuses inspection 5 as written will
   list `DataLocation.cpp` (`QFileInfo`) and, under A01, `Settings.cpp`.
 
