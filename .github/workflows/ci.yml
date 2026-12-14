@@ -1,0 +1,180 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  EIDETIC_QT_VERSION: "6.12.1"
+
+jobs:
+  build-test-windows:
+    name: G1 G2 build-test-windows
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [debug, release]
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned tools
+        run: python -m pip install -r tools/requirements.txt
+      - name: Install Qt
+        working-directory: ${{ runner.temp }}
+        run: aqt install-qt windows desktop ${{ env.EIDETIC_QT_VERSION }} win64_msvc2022_64 --outputdir ${{ runner.temp }}/Qt
+      - name: Set CMAKE_PREFIX_PATH
+        run: Add-Content -Path $env:GITHUB_ENV -Encoding utf8 -Value "CMAKE_PREFIX_PATH=${{ runner.temp }}/Qt/${{ env.EIDETIC_QT_VERSION }}/msvc2022_64"
+      - name: Enter the MSVC environment
+        run: ./tools/Enter-MsvcEnvironment.ps1 -ExportToGitHubEnv
+      - name: Show tool versions
+        run: cmake --version; ninja --version
+      - name: G1 configure and build
+        run: |
+          cmake --preset windows-msvc-x64-${{ matrix.config }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build --preset windows-msvc-x64-${{ matrix.config }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: G2 test
+        run: ctest --preset windows-msvc-x64-${{ matrix.config }}
+
+  clang-format:
+    name: G3 clang-format
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned tools
+        run: python -m pip install -r tools/requirements.txt
+      - name: Self-test the format check
+        run: python -m unittest discover -s tests/checks -p test_format_check.py
+      - name: G3 format check
+        run: python tools/checks/format_check.py --root .
+
+  clang-tidy:
+    name: G4 clang-tidy
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned tools
+        run: python -m pip install -r tools/requirements.txt
+      - name: Install Qt
+        working-directory: ${{ runner.temp }}
+        run: aqt install-qt windows desktop ${{ env.EIDETIC_QT_VERSION }} win64_msvc2022_64 --outputdir ${{ runner.temp }}/Qt
+      - name: Set CMAKE_PREFIX_PATH
+        run: Add-Content -Path $env:GITHUB_ENV -Encoding utf8 -Value "CMAKE_PREFIX_PATH=${{ runner.temp }}/Qt/${{ env.EIDETIC_QT_VERSION }}/msvc2022_64"
+      - name: Enter the MSVC environment
+        run: ./tools/Enter-MsvcEnvironment.ps1 -ExportToGitHubEnv
+      - name: Configure the Debug preset
+        run: cmake --preset windows-msvc-x64-debug
+      - name: Build the Debug preset
+        run: cmake --build --preset windows-msvc-x64-debug
+      - name: Self-test the clang-tidy check
+        run: python -m unittest discover -s tests/checks -p test_tidy_check.py
+      - name: G4 clang-tidy check
+        run: python tools/checks/tidy_check.py --root . -p build/windows-msvc-x64-debug
+
+  platform-leak-check:
+    name: G5 platform-leak-check
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned tools
+        run: python -m pip install -r tools/requirements.txt
+      - name: Self-test the shared C++ file module
+        run: python -m unittest discover -s tests/checks -p test_cpp_source.py
+      - name: Self-test the platform-leak check
+        run: python -m unittest discover -s tests/checks -p test_platform_leak_check.py
+      - name: G5 platform-leak check
+        run: python tools/checks/platform_leak_check.py --root .
+
+  core-macos:
+    name: G6 core-macos
+    runs-on: macos-15 # macOS 15 arm64
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned tools
+        run: python -m pip install -r tools/requirements.txt
+      - name: Install Qt
+        working-directory: ${{ runner.temp }}
+        run: aqt install-qt mac desktop ${{ env.EIDETIC_QT_VERSION }} clang_64 --outputdir ${{ runner.temp }}/Qt
+      - name: Set CMAKE_PREFIX_PATH
+        run: echo "CMAKE_PREFIX_PATH=${{ runner.temp }}/Qt/${{ env.EIDETIC_QT_VERSION }}/macos" >> "$GITHUB_ENV"
+      - name: Show tool versions
+        run: uname -m; cmake --version; ninja --version; c++ --version
+      - name: Configure
+        run: cmake --preset macos-core
+      - name: Build
+        run: cmake --build --preset macos-core
+      - name: G6 test
+        run: ctest --preset macos-core
+
+  governance-check:
+    name: G7 governance-check
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned tools
+        run: python -m pip install -r tools/requirements.txt
+      - name: Self-test the governance check
+        run: python -m unittest discover -s tests/checks -p test_governance_check.py
+      - name: G7 governance check
+        run: python tools/checks/governance_check.py --root .
+
+  ownership-check:
+    name: G8 ownership-check
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned tools
+        run: python -m pip install -r tools/requirements.txt
+      - name: Self-test the shared C++ file module
+        run: python -m unittest discover -s tests/checks -p test_cpp_source.py
+      - name: Self-test the ownership check
+        run: python -m unittest discover -s tests/checks -p test_ownership_check.py
+      - name: G8 ownership check
+        run: python tools/checks/ownership_check.py --root .

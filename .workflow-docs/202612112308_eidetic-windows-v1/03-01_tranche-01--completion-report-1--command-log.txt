@@ -1,0 +1,819 @@
+[1] 2026-12-13T23:51:02.441Z Bash: cd "d:/Research/Eidetic" && ls -la .workflow-docs/202612112308_eidetic-windows-v1/ && wc -l .workflow-docs/202612112308_eidetic-windows-v1/* && ls Docs && git log --oneline | head
+[2] 2026-12-13T23:51:10.691Z Bash: cd "C:/Users/brend/.claude/skills/development-policies/references" && wc -l * && cd "d:/Research/Eidetic" && wc -l STYLE-*.md Docs/* && ls -la && cat aqtinstall.log | head -30
+[3] 2026-12-13T23:51:15.689Z Bash: cd "d:/Research/Eidetic" && sed -n 30,200p aqtinstall.log
+[4]  Bash: cd "d:/Research/Eidetic" && sed -n 30,200p aqtinstall.log
+[5] 2026-12-13T23:51:30.207Z Bash: cd "d:/Research/Eidetic/.workflow-docs/202612112308_eidetic-windows-v1" && grep -n "^#" 01_prd.md | head -120; echo ======; grep -n "^#" 02_tranches.md | head -80
+[6] 2026-12-13T23:51:50.215Z PowerShell: Set-Location d:\Research\Eidetic
+"--- protected inputs"
+Get-FileHash -Algorithm SHA256 STYLE-vocabulary.md, Docs\eidetic-features.md, STYLE-cpp.md | ForEach-Object { "{0}  {1}" -f $_.Hash.ToLower(), (Split-Path $_.Path -Leaf) }
+"--- depot"
+$d='C:\Users\brend\.claude\skills\development-policies\references'
+'STYLE-architecture.md','STYLE-verification.md','STYLE-workflow-docs.md','STYLE-workflow-vocabulary.md','STYLE-upstream-contracts.md','STYLE-agent-handoffs.md','STYLE-agent-language.md','STYLE-writing.md','STYLE-docs.md','STYLE-git.md' | ForEach-Object { "{0}  {1}" -f (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $d $_)).Hash.ToLower(), $_ }
+"--- root listing"
+Get-ChildItem -Force | Select-Object Mode, Name | Format-Table -HideTableHeaders | Out-String
+"--- git"
+git config --get core.autocrlf
+git status --porcelain
+"--- tools"
+python --version
+Get-Command cmake, ninja, clang-format, clang-tidy, gh -ErrorAction SilentlyContinue | Select-Object Name, Source | Format-Table | Out-String
+& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -version "[17.0,18.0)" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+Test-Path C:\Qt
+[7] 2026-12-13T23:51:55.933Z PowerShell: $vw="${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+Test-Path $vw
+& $vw -all -prerelease -products * -format text | Select-String -Pattern 'installationPath|displayName|installationVersion|productId'
+"--- with VC tools any version"
+& $vw -all -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+Get-ChildItem "C:\Program Files\Microsoft Visual Studio" -ErrorAction SilentlyContinue | Select-Object Name
+Get-ChildItem "C:\Program Files (x86)\Microsoft Visual Studio" -ErrorAction SilentlyContinue | Select-Object Name
+[8] 2026-12-13T23:51:56.836Z Bash: cd d:/Research/Eidetic && gh repo view brendenalkire/eidetic 2>&1 | head -5; echo "exit=$?"; gh auth status 2>&1 | head -5
+[9] 2026-12-13T23:52:04.304Z PowerShell: Get-ChildItem "C:\Program Files (x86)\Microsoft Visual Studio\2022" -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 30 FullName
+"--- MSVC toolsets in VS 18"
+Get-ChildItem "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC" -ErrorAction SilentlyContinue | Select-Object Name
+Get-ChildItem "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build" -ErrorAction SilentlyContinue | Select-Object Name
+"--- v143 component?"
+& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -all -products * -requires Microsoft.VisualStudio.ComponentGroup.VC.Tools.142.x86.x64 -property installationPath
+Get-ChildItem "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build" -Filter "*.props" -ErrorAction SilentlyContinue | Select-Object Name
+[10] 2026-12-13T23:52:22.210Z Bash: cd "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad" 2>/dev/null || mkdir -p "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad"
+for u in \
+ https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256 \
+ https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml \
+ https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/Updates.xml \
+ https://download.qt.io/online/qtsdkrepository/mac_x64/desktop/qt6_6121/qt6_6121/Updates.xml \
+ https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/ \
+ https://download.qt.io/official_releases/qt/6.12/6.12.1/ ; do
+  printf '%s  ' "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$u")"; echo "$u"; done
+echo "--- PyPI pins"
+for p in aqtinstall/3.3.0 clang-format/23.1.5 clang-tidy/23.1.6 cmake/4.5.1 ninja/1.13.2; do
+  printf '%s  ' "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://pypi.org/pypi/$p/json)"; echo $p; done
+[11] 2026-12-13T23:52:35.642Z Bash: curl -sL --max-time 30 https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/ | grep -oE 'href="qt6_6(1[0-9]{2}|12[0-9])[^"]*"' | sort -u | tail -20; echo ---; curl -sL --max-time 30 https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/ | grep -oE 'href="[^"?/][^"]*"' | head -30
+[12] 2026-12-13T23:52:51.650Z Bash: echo "checkout v7.0.1:"; gh api repos/actions/checkout/git/ref/tags/v7.0.1 --jq '.object.sha + " " + .object.type' 2>&1
+echo "setup-python v7.1.0:"; gh api repos/actions/setup-python/git/ref/tags/v7.1.0 --jq '.object.sha + " " + .object.type' 2>&1
+echo "--- runner-images README image table"
+gh api repos/actions/runner-images/readme --jq .content | base64 -d 2>/dev/null | grep -iE 'windows-20|macos-1[45]|deprecat|windows-latest|macos-latest|windows-2025' | head -30
+[13] 2026-12-13T23:54:49.090Z PowerShell: $sp='C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad'
+Copy-Item -LiteralPath d:\Research\Eidetic\aqtinstall.log -Destination "$sp\aqtinstall.pre-tranche.log"
+(Get-FileHash "$sp\aqtinstall.pre-tranche.log").Hash; (Get-FileHash d:\Research\Eidetic\aqtinstall.log).Hash
+Remove-Item -LiteralPath d:\Research\Eidetic\aqtinstall.log -Confirm:$false
+Test-Path d:\Research\Eidetic\aqtinstall.log
+[14] 2026-12-13T23:54:57.931Z PowerShell: Set-Location d:\Research\Eidetic
+python -m venv .venv
+.\.venv\Scripts\python -m pip install --disable-pip-version-check -q -r tools/requirements.txt
+"exit=$LASTEXITCODE"
+.\.venv\Scripts\python -m pip freeze --disable-pip-version-check | Select-String -Pattern '^(aqtinstall|clang-format|clang-tidy|cmake|ninja)=='
+"--- line endings"
+foreach ($f in '.gitattributes','.gitignore','tools\requirements.txt') { $b=[IO.File]::ReadAllBytes($f); "{0}: CR={1}" -f $f, ($b | Where-Object { $_ -eq 13 }).Count }
+git check-attr text -- STYLE-architecture.md Docs/eidetic-features.md src/main.cpp
+git check-attr eol -- src/main.cpp
+[15] 2026-12-13T23:55:33.189Z PowerShell: Set-Location C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad
+$aqt='d:\Research\Eidetic\.venv\Scripts\aqt.exe'
+"--- list-qt --arch"
+& $aqt list-qt windows desktop --arch 6.12.1
+"list exit=$LASTEXITCODE"
+"--- install"
+& $aqt install-qt windows desktop 6.12.1 win64_msvc2022_64 --outputdir C:\Qt
+"install exit=$LASTEXITCODE"
+Test-Path C:\Qt\6.12.1\msvc2022_64\bin\Qt6Core.dll
+[16] 2026-12-13T23:55:57.867Z Bash: for v in 6103 6113 6120 6121; do printf "qt6_$v flat: %s  " "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_$v/qt6_$v/Updates.xml)"; printf "msvc2022_64: %s\n" "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_$v/qt6_${v}_msvc2022_64/Updates.xml)"; done
+echo "--- mac 6121 flat"; curl -s -o /dev/null -w '%{http_code}\n' -L --max-time 30 https://download.qt.io/online/qtsdkrepository/mac_x64/desktop/qt6_6121/qt6_6121/Updates.xml
+echo "--- aqtinstall releases"; gh api repos/miurahr/aqtinstall/releases --jq '.[0:4][] | .tag_name + "  " + .published_at' 2>&1
+echo "--- aqtinstall issues mentioning 6.12 / layout"; gh search issues --repo miurahr/aqtinstall "6.12" --limit 8 --json number,title,state,updatedAt --jq '.[] | "\(.number) [\(.state)] \(.updatedAt[0:10]) \(.title)"' 2>&1
+gh search prs --repo miurahr/aqtinstall "layout" --limit 6 --json number,title,state,updatedAt --jq '.[] | "PR \(.number) [\(.state)] \(.updatedAt[0:10]) \(.title)"' 2>&1
+[17] 2026-12-13T23:56:25.827Z PowerShell: $sha = gh api repos/miurahr/aqtinstall/commits/master --jq '.sha + \" \" + .commit.committer.date'
+"master: $sha"
+$s=$sha.Split(' ')[0]
+$sp='C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad'
+Set-Location $sp
+python -m venv aqt-probe
+.\aqt-probe\Scripts\python -m pip install --disable-pip-version-check -q "aqtinstall @ git+https://github.com/miurahr/aqtinstall@$s"
+"pip exit=$LASTEXITCODE"
+.\aqt-probe\Scripts\aqt version
+"--- windows arch list"
+.\aqt-probe\Scripts\aqt list-qt windows desktop --arch 6.12.1
+"--- windows modules"
+.\aqt-probe\Scripts\aqt list-qt windows desktop --modules 6.12.1 win64_msvc2022_64
+"--- mac arch list"
+.\aqt-probe\Scripts\aqt list-qt mac desktop --arch 6.12.1
+[18] 2026-12-13T23:56:42.569Z Bash: cd d:/Research/Eidetic && git status --porcelain --ignored && ls C:/Qt 2>&1 | head -2
+[19] 2026-12-14T00:02:26.298Z Bash: gh api repos/miurahr/aqtinstall/commits/master --jq '.sha + " " + .commit.committer.date + " " + (.commit.message|split("\n")[0])'
+for pr in 1000 1048; do gh api repos/miurahr/aqtinstall/pulls/$pr --jq '"PR \(.number) merged=\(.merged) at \(.merged_at) sha=\(.merge_commit_sha) \(.title)"'; done
+[20] 2026-12-14T00:02:31.460Z Bash: for s in 8c3695d4a4e1ceabf6a74dc6c79681656dc6b74b 8e4ea786f8a4f9dc578516738a137dec80a0362c; do gh api repos/miurahr/aqtinstall/compare/$s...4c759852b1108cc801d8e24979136b895b5155d4 --jq '"\(.status) ahead=\(.ahead_by) behind=\(.behind_by)"'; done
+[21] 2026-12-14T00:02:41.663Z PowerShell: Set-Location d:\Research\Eidetic
+.\.venv\Scripts\python -m pip install --disable-pip-version-check -q -r tools/requirements.txt
+"pip exit=$LASTEXITCODE"
+.\.venv\Scripts\python -m pip freeze --disable-pip-version-check | Select-String -Pattern '^(aqtinstall|clang-format|clang-tidy|cmake|ninja)'
+Set-Location C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad
+$aqt='d:\Research\Eidetic\.venv\Scripts\aqt.exe'
+& $aqt version
+"--- list-qt --arch"
+& $aqt list-qt windows desktop --arch 6.12.1
+"list exit=$LASTEXITCODE"
+"--- mac arch"
+& $aqt list-qt mac desktop --arch 6.12.1
+"mac list exit=$LASTEXITCODE"
+[22] 2026-12-14T00:03:12.950Z PowerShell: Set-Location C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad
+& d:\Research\Eidetic\.venv\Scripts\aqt.exe install-qt windows desktop 6.12.1 win64_msvc2022_64 --outputdir C:\Qt 2>&1 | Select-Object -Last 8
+"install exit=$LASTEXITCODE"
+Test-Path C:\Qt\6.12.1\msvc2022_64\bin\Qt6Core.dll
+Get-ChildItem C:\Qt\6.12.1\msvc2022_64\bin -Filter "Qt6*.dll" | Where-Object Name -Match '^Qt6(Core|Gui|Sql|Widgets|Test)\.dll$' | Select-Object -ExpandProperty Name
+Get-ChildItem C:\Qt\6.12.1\msvc2022_64\lib\cmake -Directory | Where-Object Name -Match '^Qt6(Core|Gui|Sql|Widgets|Test)?$' | Select-Object -ExpandProperty Name
+Test-Path C:\Qt\6.12.1\msvc2022_64\plugins\sqldrivers\qsqlite.dll
+[23] 2026-12-14T00:05:09.657Z PowerShell: $d='C:\Users\brend\.claude\skills\development-policies\references'; $r='d:\Research\Eidetic'
+$expected=[ordered]@{
+'STYLE-architecture.md'='73c8f24df04b421033ec8ea5da0c880eefe391a0ffcf966be0f3d6dd11908042'
+'STYLE-verification.md'='eb38f0c3dda5f041b929f7b4d359765e60e72d2e5b1f95f0547524b70d219354'
+'STYLE-workflow-docs.md'='627cde58cfc981c7a249298423475b014a8b24c61559ca32b52e6f83c39ee307'
+'STYLE-workflow-vocabulary.md'='e271d37cd6032a8c5b921bfa08140884d3ec221c49b7f9621cd8d24ef5169a61'
+'STYLE-upstream-contracts.md'='7b1b29915a326abf9ea61e016ec75832f155a5409d7cd1c446162f581e378393'
+'STYLE-agent-handoffs.md'='3e33b580ab608eb1e8a65016451424c615b952bcc576ae904f757b23598028b9'
+'STYLE-agent-language.md'='9906fa05da7728855f783b0d1e57936666304ed07ec7e3f7bd80e7a5618f68e7'
+'STYLE-writing.md'='63afce1cce6c4fa48e849b3e02510c6e96073c3711f3b265abaa520f7e19b90a'
+'STYLE-docs.md'='fc4efee3ce7bc7258822628969ad7446e13746092c3e4ffd15bc3c0789697424'
+'STYLE-git.md'='abded604a70f554698ecd8f31678db21ea15d60880eafd2df2e2ddc21c996f05'}
+$ok=$true
+foreach ($n in $expected.Keys) { $h=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $d $n)).Hash.ToLower(); if ($h -ne $expected[$n]) { "DEPOT MISMATCH $n $h"; $ok=$false } }
+if (-not $ok) { "STOP"; exit 1 }
+foreach ($n in $expected.Keys) { Copy-Item -LiteralPath (Join-Path $d $n) -Destination "$r\" }
+"| File | Depot SHA-256 | Root SHA-256 | Equal |"
+foreach ($n in $expected.Keys) { $hd=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $d $n)).Hash.ToLower(); $hr=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $r $n)).Hash.ToLower(); "| $n | $hd | $hr | $($hd -eq $hr -and $hr -eq $expected[$n]) |" }
+[24] 2026-12-14T00:05:38.958Z PowerShell: Set-Location d:\Research\Eidetic
+.\.venv\Scripts\python -m unittest discover -s tests/checks -p test_governance_check.py -v 2>&1 | Select-Object -Last 12
+"unittest exit=$LASTEXITCODE"
+.\.venv\Scripts\python tools/checks/governance_check.py --root .
+"root exit=$LASTEXITCODE"
+"--- red state: script with a name removed must fail the self-test"
+$sp='C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\red-gov'
+Remove-Item -Recurse -Force $sp -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force "$sp\tools\checks","$sp\tests\checks" | Out-Null
+(Get-Content tools\checks\governance_check.py -Raw) -replace '    "STYLE-architecture.md",\r?\n','' | Set-Content -NoNewline -Encoding utf8 "$sp\tools\checks\governance_check.py"
+Copy-Item tests\checks\test_governance_check.py "$sp\tests\checks\"
+.\.venv\Scripts\python -m unittest discover -s "$sp\tests\checks" -p test_governance_check.py 2>&1 | Select-String -Pattern 'FAIL:|name=|Ran|FAILED' | Select-Object -First 6
+"red exit=$LASTEXITCODE"
+[25] 2026-12-14T00:07:54.044Z Bash: set -e
+F=d:/Research/Eidetic/tests/checks/fixtures/platform-leak
+mk() { mkdir -p "$(dirname "$F/$1")"; printf '%s\n' "// SPDX-License-Identifier: MIT" "$2" > "$F/$1"; }
+# passing
+mk passing/src/core/Sample.h '#pragma once
+
+int sampleValue();'
+mk passing/src/core/Sample.cpp '#include "core/Sample.h"
+
+#include <QString>
+#include <QtCore/qglobal.h>
+
+#include <vector>
+
+// windows.h is not included here
+const char *sampleName = "windows.h";
+
+int sampleValue()
+{
+    return 1'"'"'000;
+}
+
+#include "Sample.moc"'
+mk passing/src/platform/win/Native.h '#pragma once
+
+#include <windows.h>
+
+int WINAPI nativeValue();'
+mk passing/src/platform/win/Native.cpp '#include "platform/win/Native.h"
+
+#include <windows.h>
+
+int WINAPI nativeValue()
+{
+    return 0;
+}'
+mk passing/src/app/Wiring.cpp '#include "platform/win/Native.h"
+
+int wiredValue()
+{
+    return nativeValue();
+}'
+mk passing/tests/platform/win/tst_Native.cpp '#include <windows.h>
+
+int testNative()
+{
+    return 0;
+}'
+# violations
+mk ui-windows-h/src/ui/Bad.cpp '#include <windows.h>'
+mk mixed-case/src/ui/Bad.cpp '#  include<Windows.h>'
+mk sdk-header/src/ui/Bad.cpp '#include <dwmapi.h>'
+mk qt-windows/src/ui/Bad.cpp '#include <QtCore/qt_windows.h>'
+mk qt-win-header/src/ui/Bad.cpp '#include <qwindowdefs_win.h>'
+mk qt-private/src/ui/Bad.cpp '#include <QtGui/private/qhighdpiscaling_p.h>'
+mk quoted-win32/src/ui/Bad.cpp '#include "windows.h"'
+mk win-impl-from-ui/src/ui/Bad.cpp '#include "platform/win/Native.h"'
+mk win-impl-from-ui/src/platform/win/Native.h '#pragma once
+
+#include <windows.h>'
+mk has-include/src/ui/Bad.cpp '#if __has_include(<windows.h>)
+#endif'
+mk dllimport/src/ui/Bad.cpp 'extern "C" __declspec(dllimport) int __stdcall SetWindowPos();'
+mk link-pragma/src/ui/Bad.cpp '#pragma comment(lib, "user32.lib")'
+mk tests-directory/src/core/Clean.cpp 'int cleanValue();'
+mk tests-directory/tests/ui/tst_Bad.cpp '#include <windows.h>'
+mkdir -p "$F/empty/src" && : > "$F/empty/src/.gitkeep"
+find "$F" -type f | sort | sed "s|$F/||"
+echo; cat "$F/passing/src/core/Sample.cpp"
+[26] 2026-12-14T00:08:24.418Z Bash: cd d:/Research/Eidetic && .venv/Scripts/python.exe -m unittest discover -s tests/checks -p "test_*.py" 2>&1 | tail -15; echo "exit=${PIPESTATUS[0]}"
+for t in passing ui-windows-h mixed-case qt-windows win-impl-from-ui dllimport link-pragma tests-directory; do echo "== $t"; .venv/Scripts/python.exe tools/checks/platform_leak_check.py --root tests/checks/fixtures/platform-leak/$t; echo "exit=$?"; done
+[27] 2026-12-14T00:08:55.399Z Bash: set -e
+F=d:/Research/Eidetic/tests/checks/fixtures/ownership
+mk() { mkdir -p "$(dirname "$F/$1")"; printf '%s\n' "// SPDX-License-Identifier: MIT" "$2" > "$F/$1"; }
+mk passing/src/app/UpdateChecker.h '#pragma once
+
+class QNetworkAccessManager;'
+mk passing/src/app/UpdateChecker.cpp 'QNetworkAccessManager *createManager()
+{
+    return new QNetworkAccessManager;
+}'
+mk passing/src/core/ClipboardPublisher.h '#pragma once
+
+class QClipboard;
+QClipboard *target();'
+mk passing/src/core/ClipboardPublisher.cpp 'void publish(QMimeData *data)
+{
+    QClipboard *target = QGuiApplication::clipboard();
+    QGuiApplication::clipboard()->setMimeData(data);
+}'
+mk passing/src/core/Settings.h '#pragma once
+
+class QSettings;'
+mk passing/src/core/Settings.cpp 'void readSettings()
+{
+    QSettings settings;
+}'
+mk passing/src/core/DataLocation.h '#pragma once
+
+class QStandardPaths;'
+mk passing/src/core/DataLocation.cpp 'QString dataRoot()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+}'
+mk passing/src/platform/win/Win32HotkeyService.h '#pragma once
+
+bool registerBinding();'
+mk passing/src/platform/win/Win32HotkeyService.cpp 'bool registerBinding()
+{
+    return RegisterHotKey(nullptr, 1, 0, 0) != 0;
+}'
+mk passing/src/ui/Label.cpp '// QNetworkAccessManager belongs to UpdateChecker
+void label(QLabel *label)
+{
+    label->setText(u"x"_s);
+}'
+mk network-in-ui/src/ui/Fetcher.cpp 'auto *manager = new QNetworkAccessManager;'
+mk same-name-decoy/src/ui/UpdateChecker.cpp 'auto *manager = new QNetworkAccessManager;'
+mk clipboard-write-chain/src/ui/Copy.cpp 'void copy(const QImage &image)
+{
+    QGuiApplication::clipboard()->setImage(image);
+}'
+mk clipboard-variable/src/ui/Copy.cpp 'auto *clipboard = QGuiApplication::clipboard();'
+mk clipboard-type/src/core/Other.cpp 'QClipboard *target = nullptr;'
+mk settings-in-ui/src/ui/Dialog.cpp 'QSettings settings;'
+mk standard-paths-elsewhere/src/core/Paths.cpp 'QString path = QStandardPaths::writableLocation(QStandardPaths::TempLocation);'
+mk hotkey-elsewhere/src/platform/win/Other.cpp 'bool ok = RegisterHotKey(nullptr, 1, 0, 0) != 0;'
+mkdir -p "$F/empty/src" && : > "$F/empty/src/.gitkeep"
+find "$F" -type f | sort | sed "s|$F/||"
+[28] 2026-12-14T00:09:10.711Z Bash: cd d:/Research/Eidetic && .venv/Scripts/python.exe -m unittest discover -s tests/checks -p "test_*.py" 2>&1 | tail -5
+for t in passing same-name-decoy clipboard-write-chain clipboard-variable; do echo "== $t"; .venv/Scripts/python.exe tools/checks/ownership_check.py --root tests/checks/fixtures/ownership/$t; echo "exit=$?"; done
+[29] 2026-12-14T00:09:19.427Z Bash: D="C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/qtfmt"; mkdir -p "$D"
+curl -sSfL --max-time 60 -o "$D/_clang-format" https://raw.githubusercontent.com/qt/qt5/v6.12.1/_clang-format; echo "curl=$?"
+wc -l "$D/_clang-format"; grep -c $'\r' "$D/_clang-format"; sha256sum "$D/_clang-format"; grep -n "Standard" "$D/_clang-format"; head -c 3 "$D/_clang-format" | od -c | head -1
+cat "$D/_clang-format"
+[30] 2026-12-14T00:09:27.212Z Bash: cd d:/Research/Eidetic
+D="C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/qtfmt"
+sed 's/^Standard: c++17$/Standard: c++20/' "$D/_clang-format" > .clang-format
+diff "$D/_clang-format" .clang-format; echo "diff exit=$?"
+cmp -l "$D/_clang-format" .clang-format | head
+grep -c $'\r' STYLE-cpp.md
+# extract the YAML block under "Static analysis", remove the two-space Markdown indentation
+awk '/^  ```yaml$/{f=1;next} f&&/^  ```$/{f=0} f' STYLE-cpp.md | tr -d '\r' | sed 's/^  //' > .clang-tidy
+cat .clang-tidy | head -3; echo ...; tail -3 .clang-tidy; wc -l .clang-tidy; grep -c $'\r' .clang-tidy
+MSYS_NO_PATHCONV=1 cmd //c "fc.exe /b \"$(cygpath -w "$D/_clang-format")\" .clang-format"
+[31] 2026-12-14T00:09:32.423Z PowerShell: Set-Location d:\Research\Eidetic
+$D='C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\qtfmt\_clang-format'
+fc.exe /b $D .clang-format
+"--- dump-config"
+.\.venv\Scripts\clang-format.exe --version
+.\.venv\Scripts\clang-format.exe --style=file --dump-config | Out-Null; "dump exit=$LASTEXITCODE"
+.\.venv\Scripts\clang-format.exe --style=file --dump-config | Select-String -Pattern '^Standard:'
+"--- verify-config"
+.\.venv\Scripts\clang-tidy.exe --version
+.\.venv\Scripts\clang-tidy.exe --verify-config; "verify exit=$LASTEXITCODE"
+[32] 2026-12-14T00:10:23.076Z Bash: set -e; cd d:/Research/Eidetic
+F=tests/checks/fixtures
+mkdir -p $F/format/misformatted/src/core $F/format/formatted/src/core $F/format/formatted/tests/core $F/format/empty/src $F/tidy
+printf '%s\n' "// SPDX-License-Identifier: MIT" "int  main( ) {return 0;}" > $F/format/misformatted/src/core/Bad.cpp
+.venv/Scripts/clang-format.exe --style=file --assume-filename=src/core/Good.cpp < $F/format/misformatted/src/core/Bad.cpp > $F/format/formatted/src/core/Good.cpp
+printf '%s\n' "// SPDX-License-Identifier: MIT" "int testGood()" "{" "    return 0;" "}" > $F/format/formatted/tests/core/tst_Good.cpp
+: > $F/format/empty/src/.gitkeep
+printf '%s\n' "// SPDX-License-Identifier: MIT" "int *nullValue()" "{" "    return 0;" "}" > $F/tidy/violation.cpp
+printf '%s\n' "// SPDX-License-Identifier: MIT" "int main(int argc, char *argv[])" "{" "    return (argc > 0 && argv != nullptr) ? 0 : 1;" "}" > $F/tidy/conforming.cpp
+for f in format/formatted/src/core/Good.cpp format/formatted/tests/core/tst_Good.cpp; do echo "== $f"; cat $F/$f; .venv/Scripts/clang-format.exe --style=file --dry-run --Werror $F/$f && echo "fmt ok"; done
+.venv/Scripts/clang-format.exe --style=file --dry-run --Werror $F/format/misformatted/src/core/Bad.cpp; echo "bad exit=$?"
+[33] 2026-12-14T00:10:45.423Z Bash: cd d:/Research/Eidetic && export PATH="$PWD/.venv/Scripts:$PATH" && python -m unittest discover -s tests/checks -p "test_*.py" -v 2>&1 | grep -E "format_check|tidy_check|Ran|OK|FAIL|skip|Error" | head -30
+[34] 2026-12-14T00:12:13.543Z Bash: Q=C:/Qt/6.12.1/msvc2022_64; ls $Q/include/QtCore/QLatin1StringView $Q/include/QtCore/QVersionNumber $Q/include/QtWidgets/QApplication $Q/include/QtTest/QTest 2>&1; ls $Q/lib/Qt6EntryPoint*.lib; ls $Q/plugins/platforms/ | head; ls $Q/bin/qt.conf 2>&1; ls "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/" 2>&1 | head -3
+[35] 2026-12-14T00:14:08.050Z Bash: cd d:/Research/Eidetic && : > tests/checks/CMakeLists.txt && wc -c tests/checks/CMakeLists.txt
+[36] 2026-12-14T00:14:30.468Z PowerShell: Set-Location d:\Research\Eidetic
+.\.venv\Scripts\clang-format.exe --style=file -i src\main.cpp src\core\BuildVersion.h src\core\BuildVersion.cpp tests\core\tst_BuildVersion.cpp
+git diff --no-index --stat NUL NUL 2>$null
+Get-ExecutionPolicy -List | Format-Table -HideTableHeaders | Out-String
+[37] 2026-12-14T00:14:34.666Z Bash: cd d:/Research/Eidetic && cat src/core/BuildVersion.h tests/core/tst_BuildVersion.cpp | head -50
+[38] 2026-12-14T00:14:40.578Z PowerShell: $script = @'
+$ErrorActionPreference = 'Continue'
+Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+foreach ($p in 'windows-msvc-x64-debug','windows-msvc-x64-release') {
+  "===== $p configure"; cmake --preset $p 2>&1 | Select-Object -Last 6; "configure exit=$LASTEXITCODE"
+  "===== $p build"; cmake --build --preset $p 2>&1 | Select-Object -Last 12; "build exit=$LASTEXITCODE"
+  "===== $p test"; ctest --preset $p 2>&1 | Select-Object -Last 10; "test exit=$LASTEXITCODE"
+}
+'@
+$f = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\build-cpb.ps1"
+Set-Content -LiteralPath $f -Value $script -Encoding utf8
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f
+[39] 2026-12-14T00:15:18.372Z PowerShell: $script = @'
+Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1
+"ErrorActionPreference after dot-source: $ErrorActionPreference"
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+foreach ($p in 'windows-msvc-x64-debug','windows-msvc-x64-release') {
+  "===== $p configure"; cmd /c "cmake --preset $p 2>&1" | Select-Object -Last 8; "configure exit=$LASTEXITCODE"
+  "===== $p build"; cmd /c "cmake --build --preset $p 2>&1" | Select-Object -Last 12; "build exit=$LASTEXITCODE"
+  "===== $p test"; cmd /c "ctest --preset $p 2>&1" | Select-Object -Last 10; "test exit=$LASTEXITCODE"
+}
+'@
+$f = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\build-cpb.ps1"
+Set-Content -LiteralPath $f -Value $script -Encoding utf8
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f
+[40] 2026-12-14T00:15:57.808Z PowerShell: $script = @'
+Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1 | Out-Null
+. .venv\Scripts\Activate.ps1
+"--- compile flags (debug)"
+(Get-Content build\windows-msvc-x64-debug\compile_commands.json -Raw | ConvertFrom-Json) | ForEach-Object { $c=$_.command; "{0}: W4={1} WX={2} permissive-={3} utf8={4} external={5}" -f (Split-Path $_.file -Leaf), ($c -match '/W4'), ($c -match '/WX'), ($c -match '/permissive-'), ($c -match '/utf-8'), ($c -match 'external:I') }
+"--- format";  cmd /c "python tools/checks/format_check.py --root . --clang-format .venv\Scripts\clang-format.exe 2>&1"; "exit=$LASTEXITCODE"
+"--- tidy";    cmd /c "python tools/checks/tidy_check.py --root . -p build\windows-msvc-x64-debug --clang-tidy .venv\Scripts\clang-tidy.exe 2>&1"; "exit=$LASTEXITCODE"
+"--- tidy release"; cmd /c "python tools/checks/tidy_check.py --root . -p build\windows-msvc-x64-release --clang-tidy .venv\Scripts\clang-tidy.exe 2>&1"; "exit=$LASTEXITCODE"
+"--- leak";    cmd /c "python tools/checks/platform_leak_check.py --root . 2>&1"; "exit=$LASTEXITCODE"
+"--- ownership"; cmd /c "python tools/checks/ownership_check.py --root . 2>&1"; "exit=$LASTEXITCODE"
+"--- governance"; cmd /c "python tools/checks/governance_check.py --root . 2>&1"; "exit=$LASTEXITCODE"
+'@
+$f = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\gates-cpb.ps1"
+Set-Content -LiteralPath $f -Value $script -Encoding utf8
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f
+[41] 2026-12-14T00:16:22.669Z Bash: cd d:/Research/Eidetic && grep -o '"command": "[^"]*BuildVersion.cpp[^"]*' build/windows-msvc-x64-debug/compile_commands.json | head -1 | tr ' ' '\n' | grep -nE 'W4|WX|Werror|permissive|utf-8|Zc:__cplusplus|external|QT_NO' 
+[42] 2026-12-14T00:16:25.409Z Bash: cd d:/Research/Eidetic && .venv/Scripts/python.exe -c "
+import json
+for e in json.load(open('build/windows-msvc-x64-debug/compile_commands.json')):
+    if e['file'].endswith('BuildVersion.cpp'):
+        print(e['command'])"
+[43] 2026-12-14T00:16:34.410Z PowerShell: $script = @'
+Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1 | Out-Null
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+cmd /c "cmake --build --preset windows-msvc-x64-debug 2>&1" | Select-Object -Last 2
+cmd /c "ctest --preset windows-msvc-x64-debug -R eidetic_placeholder_exits_zero 2>&1"
+"red ctest exit=$LASTEXITCODE"
+'@
+$f = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\red-exec.ps1"
+Set-Content -LiteralPath $f -Value $script -Encoding utf8
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f
+[44]  PowerShell: $script = @'
+Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1 | Out-Null
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+cmd /c "cmake --build --preset windows-msvc-x64-debug 2>&1" | Select-Object -Last 2
+cmd /c "ctest --preset windows-msvc-x64-debug -R eidetic_placeholder_exits_zero 2>&1"
+"red ctest exit=$LASTEXITCODE"
+'@
+$f = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\red-exec.ps1"
+Set-Content -LiteralPath $f -Value $script -Encoding utf8
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f
+[45] 2026-12-14T00:18:16.595Z Bash: set -e; F=d:/Research/Eidetic/tests/checks/fixtures/cmake-link
+gen() { # dir core_extra platform_extra extra_lines
+mkdir -p "$F/$1"
+printf '%s\n' "// SPDX-License-Identifier: MIT" "int eideticLinkPolicyStub()" "{" "    return 0;" "}" > "$F/$1/stub.cpp"
+cat > "$F/$1/CMakeLists.txt" <<EOF
+cmake_minimum_required(VERSION 3.25)
+project(${1//-/_} LANGUAGES CXX)
+include(\${EIDETIC_LINK_POLICY_MODULE})
+
+# Fake Qt targets: no installed Qt is used.
+foreach(module IN ITEMS Core Gui Sql Widgets)
+    add_library(Qt6::\${module} INTERFACE IMPORTED)
+endforeach()
+
+add_library(eidetic_platform INTERFACE)
+target_link_libraries(eidetic_platform INTERFACE Qt6::Core Qt6::Gui$3)
+
+add_library(eidetic_core STATIC stub.cpp)
+target_link_libraries(eidetic_core PUBLIC Qt6::Core Qt6::Gui Qt6::Sql eidetic_platform$2)
+$4
+eidetic_assert_core_link_set(eidetic_core)
+EOF
+}
+gen accepts-allowed-set "" "" ""
+gen rejects-widgets " Qt6::Widgets" "" ""
+gen rejects-win32-library " user32" "" ""
+gen rejects-generator-expression ' $<$<BOOL:1>:Qt6::Widgets>' "" ""
+gen rejects-link-options "" "" "target_link_options(eidetic_core PRIVATE /DEBUG)"
+gen rejects-platform-widgets "" " Qt6::Widgets" ""
+mkdir -p $F/rejects-static-qt
+cp $F/accepts-allowed-set/stub.cpp $F/rejects-static-qt/
+cat > $F/rejects-static-qt/CMakeLists.txt <<'EOF'
+cmake_minimum_required(VERSION 3.25)
+project(rejects_static_qt LANGUAGES CXX)
+include(${EIDETIC_LINK_POLICY_MODULE})
+
+# A fake static Qt Core: no installed Qt is used.
+add_library(Qt6::Core STATIC IMPORTED)
+set_target_properties(Qt6::Core PROPERTIES IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/stub.cpp")
+
+add_library(eidetic_platform INTERFACE)
+target_link_libraries(eidetic_platform INTERFACE Qt6::Core)
+
+add_library(eidetic_core STATIC stub.cpp)
+target_link_libraries(eidetic_core PUBLIC Qt6::Core eidetic_platform)
+
+eidetic_assert_qt_shared(Qt6::Core)
+EOF
+cat $F/rejects-generator-expression/CMakeLists.txt; echo ===; cat $F/rejects-link-options/CMakeLists.txt | tail -4
+[46]  Bash: set -e; F=d:/Research/Eidetic/tests/checks/fixtures/cmake-link
+gen() { # dir core_extra platform_extra extra_lines
+mkdir -p "$F/$1"
+printf '%s\n' "// SPDX-License-Identifier: MIT" "int eideticLinkPolicyStub()" "{" "    return 0;" "}" > "$F/$1/stub.cpp"
+cat > "$F/$1/CMakeLists.txt" <<EOF
+cmake_minimum_required(VERSION 3.25)
+project(${1//-/_} LANGUAGES CXX)
+include(\${EIDETIC_LINK_POLICY_MODULE})
+
+# Fake Qt targets: no installed Qt is used.
+foreach(module IN ITEMS Core Gui Sql Widgets)
+    add_library(Qt6::\${module} INTERFACE IMPORTED)
+endforeach()
+
+add_library(eidetic_platform INTERFACE)
+target_link_libraries(eidetic_platform INTERFACE Qt6::Core Qt6::Gui$3)
+
+add_library(eidetic_core STATIC stub.cpp)
+target_link_libraries(eidetic_core PUBLIC Qt6::Core Qt6::Gui Qt6::Sql eidetic_platform$2)
+$4
+eidetic_assert_core_link_set(eidetic_core)
+EOF
+}
+gen accepts-allowed-set "" "" ""
+gen rejects-widgets " Qt6::Widgets" "" ""
+gen rejects-win32-library " user32" "" ""
+gen rejects-generator-expression ' $<$<BOOL:1>:Qt6::Widgets>' "" ""
+gen rejects-link-options "" "" "target_link_options(eidetic_core PRIVATE /DEBUG)"
+gen rejects-platform-widgets "" " Qt6::Widgets" ""
+mkdir -p $F/rejects-static-qt
+cp $F/accepts-allowed-set/stub.cpp $F/rejects-static-qt/
+cat > $F/rejects-static-qt/CMakeLists.txt <<'EOF'
+cmake_minimum_required(VERSION 3.25)
+project(rejects_static_qt LANGUAGES CXX)
+include(${EIDETIC_LINK_POLICY_MODULE})
+
+# A fake static Qt Core: no installed Qt is used.
+add_library(Qt6::Core STATIC IMPORTED)
+set_target_properties(Qt6::Core PROPERTIES IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/stub.cpp")
+
+add_library(eidetic_platform INTERFACE)
+target_link_libraries(eidetic_platform INTERFACE Qt6::Core)
+
+add_library(eidetic_core STATIC stub.cpp)
+target_link_libraries(eidetic_core PUBLIC Qt6::Core eidetic_platform)
+
+eidetic_assert_qt_shared(Qt6::Core)
+EOF
+cat $F/rejects-generator-expression/CMakeLists.txt; echo ===; cat $F/rejects-link-options/CMakeLists.txt | tail -4
+[47] 2026-12-14T00:18:26.654Z PowerShell: $script = @'
+Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1 | Out-Null
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+foreach ($p in 'windows-msvc-x64-debug','windows-msvc-x64-release') {
+  "===== $p"; cmd /c "cmake --preset $p 2>&1" | Select-Object -Last 2; "configure exit=$LASTEXITCODE"
+  cmd /c "cmake --build --preset $p 2>&1" | Select-Object -Last 1; "build exit=$LASTEXITCODE"
+  cmd /c "ctest --preset $p 2>&1" | Select-Object -Last 16; "test exit=$LASTEXITCODE"
+}
+"===== link_policy -V excerpt (generator expression and static qt)"
+cmd /c "ctest --preset windows-msvc-x64-debug -R ""generator_expression|static_qt"" -V 2>&1" | Select-String -Pattern 'forbidden|dynamically|Passed|Failed'
+'@
+$f = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\build-t8.ps1"
+Set-Content -LiteralPath $f -Value $script -Encoding utf8
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f
+[48] 2026-12-14T00:19:05.460Z PowerShell: $script = @'
+Set-Location d:\Research\Eidetic
+. tools\Enter-MsvcEnvironment.ps1 | Out-Null
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+$sp = 'C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad'
+$core = 'src\core\CMakeLists.txt'; $pol = 'cmake\EideticLinkPolicy.cmake'
+Copy-Item $core "$sp\core.CMakeLists.bak"; Copy-Item $pol "$sp\policy.bak"
+function Set-Text($path, $text) { [IO.File]::WriteAllText((Resolve-Path $path), $text, (New-Object Text.UTF8Encoding($false))) }
+$orig = [IO.File]::ReadAllText((Resolve-Path $core))
+
+"===== red 1: PUBLIC Qt6::Widgets"
+Set-Text $core ($orig -replace 'PUBLIC Qt6::Core Qt6::Gui Qt6::Sql', 'PUBLIC Qt6::Core Qt6::Gui Qt6::Sql Qt6::Widgets')
+cmd /c "cmake --preset windows-msvc-x64-debug 2>&1" | Select-String -Pattern 'CMake Error|forbidden|Configuring incomplete'
+"configure exit=$LASTEXITCODE"
+
+"===== red 2: PRIVATE Qt6::Widgets (LINK_ONLY path)"
+Set-Text $core ($orig + "target_link_libraries(eidetic_core PRIVATE Qt6::Widgets)`n")
+cmd /c "cmake --preset windows-msvc-x64-debug 2>&1" | Select-String -Pattern 'CMake Error|forbidden|Configuring incomplete'
+"configure exit=$LASTEXITCODE"
+
+Copy-Item "$sp\core.CMakeLists.bak" $core -Force
+"core restored: " + ((Get-FileHash $core).Hash -eq (Get-FileHash "$sp\core.CMakeLists.bak").Hash)
+
+"===== red 3: policy with allowlist check disabled"
+$p = [IO.File]::ReadAllText((Resolve-Path $pol))
+Set-Text $pol ($p -replace 'if\(NOT entry IN_LIST allowed\)', 'if(FALSE)')
+cmd /c "cmake --preset windows-msvc-x64-debug 2>&1" | Select-Object -Last 1
+cmd /c "ctest --preset windows-msvc-x64-debug -R link_policy 2>&1" | Select-String -Pattern 'Test #|tests passed'
+"ctest exit=$LASTEXITCODE"
+Copy-Item "$sp\policy.bak" $pol -Force
+"policy restored: " + ((Get-FileHash $pol).Hash -eq (Get-FileHash "$sp\policy.bak").Hash)
+
+"===== restored state"
+cmd /c "cmake --preset windows-msvc-x64-debug 2>&1" | Select-Object -Last 1; "configure exit=$LASTEXITCODE"
+cmd /c "cmake --build --preset windows-msvc-x64-debug 2>&1" | Select-Object -Last 1
+cmd /c "ctest --preset windows-msvc-x64-debug 2>&1" | Select-Object -Last 3; "ctest exit=$LASTEXITCODE"
+'@
+$f = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\red-t8.ps1"
+Set-Content -LiteralPath $f -Value $script -Encoding utf8
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f
+[49] 2026-12-14T00:20:08.226Z Bash: curl -sSfL --max-time 30 https://raw.githubusercontent.com/qt/qt5/v6.12.1/LICENSES/BSD-3-Clause.txt; echo "curl=$?"
+[50]  Bash: curl -sSfL --max-time 30 https://raw.githubusercontent.com/qt/qt5/v6.12.1/LICENSES/BSD-3-Clause.txt; echo "curl=$?"
+[51] 2026-12-14T00:22:33.718Z Bash: cd d:/Research/Eidetic && cat > "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/matrix_check.py" <<'EOF'
+import re, sys, pathlib
+text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+expected = ["M-HK-1","M-HK-2","M-OV-1","M-DPI-1","M-DPI-2","M-DPI-3","M-WIN-1","M-FS-1"] + [f"M-CB-{i}" for i in range(1,13)] + ["M-ING-1","M-DEL-1","M-FOC-1","M-NET-1","M-PORT-1","M-PKG-1","M-PKG-2","M-PKG-3","M-PKG-4"]
+sections = re.split(r"^## ", text, flags=re.M)[1:]
+rows = [(s.split("\n",1)[0].strip(), s) for s in sections if s.startswith("M-")]
+ids = [r[0] for r in rows]
+print("count", len(ids), "order ok", ids == expected)
+heads = [s.split("\n",1)[0].strip() for s in sections]
+print("non-row sections:", [h for h in heads if not h.startswith("M-")])
+for rid, body in rows:
+    f = {"lock": bool(re.search(r"\*\*Lock items?:\*\* L\d", body)),
+         "tranche": bool(re.search(r"\*\*Executing tranche:\*\* \d+\.", body)),
+         "pre": "**Preconditions:**" in body,
+         "steps": bool(re.search(r"\*\*Steps:\*\*\n  1\. ", body)),
+         "expected": "**Expected result:**" in body,
+         "table": "| Hardware | Windows build | Date | Result | Tranche |" in body and body.count("| Not yet executed | | | | |") == 1}
+    bad = [k for k,v in f.items() if not v]
+    lk = re.search(r"\*\*Lock items?:\*\* ([^(]+)", body).group(1).strip(); tr = re.search(r"\*\*Executing tranche:\*\* (\d+)", body).group(1)
+    print(f"{rid:9} {lk:14} T{tr:3} {'OK' if not bad else 'MISSING '+','.join(bad)}")
+EOF
+.venv/Scripts/python.exe "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/matrix_check.py" docs/manual-matrix.md
+[52] 2026-12-14T00:22:41.385Z Bash: cd d:/Research/Eidetic && cat > "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/vocab_check.py" <<'EOF'
+import re, sys, pathlib
+vocab = pathlib.Path("STYLE-vocabulary.md").read_text(encoding="utf-8")
+terms = set()
+for line in re.findall(r"\*\*Proscribed alternates:\*\*(.*?)(?:\n\n|\Z)", vocab, flags=re.S):
+    terms.update(t.strip() for t in re.findall(r"`([^`]+)`", line))
+terms.add("screenshot")
+print("terms:", len(terms), sorted(terms))
+for f in sys.argv[1:]:
+    for n, line in enumerate(pathlib.Path(f).read_text(encoding="utf-8").splitlines(), 1):
+        for t in sorted(terms):
+            if re.search(r"(?<![A-Za-z0-9_-])" + re.escape(t) + r"(?![A-Za-z0-9_-])", line, flags=re.I):
+                print(f"{f}:{n}: [{t}] {line.strip()[:110]}")
+EOF
+.venv/Scripts/python.exe "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/vocab_check.py" README.md LICENSE THIRD-PARTY-NOTICES.md docs/manual-matrix.md
+[53]  Bash: cd d:/Research/Eidetic && cat > "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/vocab_check.py" <<'EOF'
+import re, sys, pathlib
+vocab = pathlib.Path("STYLE-vocabulary.md").read_text(encoding="utf-8")
+terms = set()
+for line in re.findall(r"\*\*Proscribed alternates:\*\*(.*?)(?:\n\n|\Z)", vocab, flags=re.S):
+    terms.update(t.strip() for t in re.findall(r"`([^`]+)`", line))
+terms.add("screenshot")
+print("terms:", len(terms), sorted(terms))
+for f in sys.argv[1:]:
+    for n, line in enumerate(pathlib.Path(f).read_text(encoding="utf-8").splitlines(), 1):
+        for t in sorted(terms):
+            if re.search(r"(?<![A-Za-z0-9_-])" + re.escape(t) + r"(?![A-Za-z0-9_-])", line, flags=re.I):
+                print(f"{f}:{n}: [{t}] {line.strip()[:110]}")
+EOF
+.venv/Scripts/python.exe "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/vocab_check.py" README.md LICENSE THIRD-PARTY-NOTICES.md docs/manual-matrix.md
+[54] 2026-12-14T00:24:42.208Z Bash: cd d:/Research/Eidetic && grep -n -B6 -i -E "Proscribed alternates:.*\`(library|editor|item|lock|overlay|capture|keep|merge|source|name|record|browser|manifest)\`" STYLE-vocabulary.md | grep -E "^[0-9]+-#|^[0-9]+-\*\*|Proscribed" | head -80
+[55] 2026-12-14T00:24:56.729Z Bash: cd d:/Research/Eidetic && grep -n -B8 -E "Proscribed alternates:.*\`(recopy|paste back|archive)\`" STYLE-vocabulary.md | head -30; echo ----; grep -n -i -E "\bsource\b" STYLE-agent-language.md | head; echo ----; sed -n 1,12p README.md; echo ----; sed -n 405,418p docs/manual-matrix.md
+[56] 2026-12-14T00:25:05.110Z Bash: cd d:/Research/Eidetic && .venv/Scripts/python.exe - <<'EOF'
+import pathlib
+def rep(path, old, new):
+    p = pathlib.Path(path); t = p.read_text(encoding="utf-8")
+    assert t.count(old) == 1, (path, old); p.write_text(t.replace(old, new), encoding="utf-8", newline="\n")
+rep("README.md", "Eidetic is a Windows desktop application, in development, that will keep every\ncapture in a searchable history for annotation and re-copy.",
+    "Eidetic is a Windows desktop application, in development, that will store every\ncapture in a searchable history, where the user can annotate and re-copy it.")
+rep("README.md", "the core library target `eidetic_core` with one function, and a placeholder\nexecutable.",
+    "the core target `eidetic_core` with one function, and a placeholder\nexecutable.")
+rep("docs/manual-matrix.md", "1. Press `Win+Shift+S`, select a region, and complete the Windows capture\n     tool's selection.",
+    "1. Press `Win+Shift+S` to open Snipping Tool and select a region.")
+EOF
+.venv/Scripts/python.exe "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/vocab_check.py" README.md | grep -v "agent-language"; .venv/Scripts/python.exe tools/checks/governance_check.py --root .; echo "exit $?"; grep -n -E "references/|\.claude/skills|development-policies" README.md LICENSE THIRD-PARTY-NOTICES.md docs/manual-matrix.md; echo "depot-cite grep exit $?"
+[57] 2026-12-14T00:25:10.011Z Bash: cd d:/Research/Eidetic && .venv/Scripts/python.exe "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/matrix_check.py" 2>&1 | tail -3; grep -n -E "^### Task 1[0-4]|^## " .workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--tasking-1.md
+[58] 2026-12-14T00:25:13.122Z Bash: cd d:/Research/Eidetic && .venv/Scripts/python.exe "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/matrix_check.py" docs/manual-matrix.md 2>&1 | tail -3; grep -n -E "^### " .workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--tasking-1.md | sed -n '1,80p'
+[59] 2026-12-14T00:25:50.859Z Bash: cd d:/Research/Eidetic && grep -n -E "\"macos\"|'macos'|clang_64" .venv/Lib/site-packages/aqt/*.py | head -30
+[60] 2026-12-14T00:25:53.325Z Bash: cd d:/Research/Eidetic && sed -n 495,530p .venv/Lib/site-packages/aqt/metadata.py
+[61] 2026-12-14T00:25:58.530Z Bash: cd d:/Research/Eidetic && grep -n "add_argument" tools/checks/*.py; ls tests/checks/
+[62] 2026-12-14T00:26:42.847Z Bash: cd d:/Research/Eidetic && sed -i 's/        run: cmake --version; ninja --version; cl$/        run: cmake --version; ninja --version/' .github/workflows/ci.yml && grep -n "Show tool versions" -A1 .github/workflows/ci.yml; git grep --no-index -n -E "(^|[^A-Za-z])[A-Za-z]:[\\/]|/Users/|/opt/" -- .github; echo "path grep exit $?"; file .github/workflows/ci.yml; .venv/Scripts/python.exe -c "import sys; t=open('.github/workflows/ci.yml','rb').read(); print('CR' in str(t.count(b'\r')), t.count(b'\r'), t.count(b'\t'))"
+[63] 2026-12-14T00:26:51.848Z PowerShell: $p = Get-Command pwsh -ErrorAction SilentlyContinue; if ($p) { $p.Source } else { 'no pwsh' }; $f = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad\github_env.txt"; if (Test-Path $f) { Remove-Item $f -Confirm:$false }; New-Item -ItemType File $f | Out-Null; $env:GITHUB_ENV = $f; powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\Enter-MsvcEnvironment.ps1 -ExportToGitHubEnv; "exit $LASTEXITCODE"; $lines = Get-Content $f; "lines: $($lines.Count)"; $lines | ForEach-Object { ($_ -split '=',2)[0] } | Sort-Object | Select-Object -First 40; $b = [IO.File]::ReadAllBytes($f); "first bytes: $($b[0..2] -join ',')"
+[64] 2026-12-14T00:27:01.638Z Bash: cd d:/Research/Eidetic && sed -n 10,100p README.md
+[65] 2026-12-14T00:27:16.685Z Bash: cd d:/Research/Eidetic && ls -a; find . -path ./.git -prune -o -path ./.venv -prune -o -path ./build -prune -o \( -type d \( -name build -o -name __pycache__ -o -name .vs \) -print \)
+[66] 2026-12-14T00:27:21.901Z Bash: cd d:/Research/Eidetic && grep -n -o -i -E ".{0,30}docs/manual-matrix.md.{0,10}" .workflow-docs/202612112308_eidetic-windows-v1/*.md README.md | head -20; ls Docs
+[67] 2026-12-14T00:27:45.114Z Bash: S="C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad"; mkdir -p "$S/t11scripts"; rm -rf "$S/fresh"; mkdir -p "$S/fresh"
+cat > "$S/t11scripts/setup.ps1" <<'EOF'
+param([string]$Clone)
+Start-Transcript -Path "$PSScriptRoot\setup.transcript.txt" -Force | Out-Null
+Set-Location $Clone
+"VCINSTALLDIR=[$env:VCINSTALLDIR] VIRTUAL_ENV=[$env:VIRTUAL_ENV] CMAKE_PREFIX_PATH=[$env:CMAKE_PREFIX_PATH]"
+function Show-Exit($label) { "=== $label exit $LASTEXITCODE" }
+# README "Set up the toolchain", word for word
+python -m venv .venv
+Show-Exit 'python -m venv .venv'
+.venv\Scripts\python -m pip install -r tools/requirements.txt
+Show-Exit 'pip install -r tools/requirements.txt'
+$repo = (Get-Location).Path
+Push-Location $env:TEMP
+& "$repo\.venv\Scripts\aqt.exe" install-qt windows desktop 6.12.1 win64_msvc2022_64 --outputdir C:\Qt
+Show-Exit 'aqt install-qt'
+Pop-Location
+Stop-Transcript | Out-Null
+EOF
+cat > "$S/t11scripts/build.ps1" <<'EOF'
+param([string]$Clone)
+Start-Transcript -Path "$PSScriptRoot\build.transcript.txt" -Force | Out-Null
+Set-Location $Clone
+"VCINSTALLDIR=[$env:VCINSTALLDIR] VIRTUAL_ENV=[$env:VIRTUAL_ENV] CMAKE_PREFIX_PATH=[$env:CMAKE_PREFIX_PATH]"
+function Show-Exit($label) { "=== $label exit $LASTEXITCODE" }
+# README "Build and test", word for word
+. tools\Enter-MsvcEnvironment.ps1
+. .venv\Scripts\Activate.ps1
+$env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'
+
+cmake --preset windows-msvc-x64-debug
+Show-Exit 'configure debug'
+cmake --build --preset windows-msvc-x64-debug
+Show-Exit 'build debug'
+ctest --preset windows-msvc-x64-debug
+Show-Exit 'ctest debug'
+
+cmake --preset windows-msvc-x64-release
+Show-Exit 'configure release'
+cmake --build --preset windows-msvc-x64-release
+Show-Exit 'build release'
+ctest --preset windows-msvc-x64-release
+Show-Exit 'ctest release'
+
+# README "Run the checks locally", word for word
+python -m unittest discover -s tests/checks -p "test_*.py"
+Show-Exit 'unittest all'
+python tools/checks/format_check.py --root . --clang-format .venv\Scripts\clang-format.exe
+Show-Exit 'format_check'
+python tools/checks/tidy_check.py --root . -p build\windows-msvc-x64-debug --clang-tidy .venv\Scripts\clang-tidy.exe
+Show-Exit 'tidy_check'
+python tools/checks/platform_leak_check.py --root .
+Show-Exit 'platform_leak_check'
+python tools/checks/ownership_check.py --root .
+Show-Exit 'ownership_check'
+python tools/checks/governance_check.py --root .
+Show-Exit 'governance_check'
+
+# Task 11 step 4
+dumpbin /dependents build\windows-msvc-x64-release\eidetic.exe
+Show-Exit 'dumpbin'
+
+# Task 11 step 5, with the README "Run" PATH line
+$env:PATH = "$env:CMAKE_PREFIX_PATH\bin;$env:PATH"
+build\windows-msvc-x64-release\eidetic.exe
+Show-Exit 'eidetic.exe release'
+build\windows-msvc-x64-debug\eidetic.exe
+Show-Exit 'eidetic.exe debug'
+Stop-Transcript | Out-Null
+EOF
+cd d:/Research/Eidetic && robocopy . "$(cygpath -w "$S/fresh/Eidetic")" //E //XD build .venv .git __pycache__ //NFL //NDL //NJH //NP; echo "robocopy exit $?"; ls -a "$S/fresh/Eidetic"
+[68] 2026-12-14T00:27:50.821Z PowerShell: $S = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad"; powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$S\t11scripts\setup.ps1" -Clone "$S\fresh\Eidetic" *> "$S\t11scripts\setup.out.txt"; "process exit $LASTEXITCODE"; Select-String -Path "$S\t11scripts\setup.out.txt" -Pattern '^===|VCINSTALLDIR=|Successfully installed|Finished installation|ERROR|Error' | ForEach-Object { $_.Line }
+[69] 2026-12-14T00:29:27.300Z PowerShell: $S = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad"; Select-String -Path "$S\t11scripts\setup.out.txt" -Pattern 'NativeCommandError' -Context 6,1 | ForEach-Object { $_.Context.PreContext; $_.Line }; Test-Path "$S\fresh\Eidetic\aqtinstall.log"
+[70] 2026-12-14T00:29:32.982Z PowerShell: $S = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad"; cmd /c "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$S\t11scripts\build.ps1`" -Clone `"$S\fresh\Eidetic`" > `"$S\t11scripts\build.out.txt`" 2>&1"; "process exit $LASTEXITCODE"; Select-String -Path "$S\t11scripts\build.out.txt" -Pattern '^===|VCINSTALLDIR=|MSVC environment from|tests passed|tests failed|checked|present|^Ran |^OK|FAILED|Qt6\w+\.dll|-- Configuring done|-- Build files' | ForEach-Object { $_.Line.Trim() }
+[71] 2026-12-14T00:30:27.578Z PowerShell: $S = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad"; $lines = Get-Content "$S\t11scripts\build.out.txt"; $i = ($lines | Select-String -Pattern 'Test #6: core_link_policy_rejects_generator_expression' | Select-Object -Last 1).LineNumber; $lines[($i-1)..($i+60)] | Where-Object { $_ -match 'rc\.exe|manifest|TryCompile|CMakeScratch|error|Error|RC' } | Select-Object -First 15; $lines | Select-String 'CMakeScratch' | Select-Object -First 3 | ForEach-Object { $_.Line.Trim(); "len=" + $_.Line.Trim().Length }
+[72] 2026-12-14T00:31:05.779Z Bash: S="C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad"; mkdir -p "$S/t11run1"; mv "$S"/t11scripts/*.txt "$S/t11run1/"; rm -rf "$S/fresh"; mkdir -p "$S/fresh"; cd d:/Research/Eidetic && robocopy . "$(cygpath -w "$S/fresh/Eidetic")" //E //XD build .venv .git __pycache__ //NFL //NDL //NJH //NP | grep -E "Files :"; echo "robocopy exit ${PIPESTATUS[0]}"; ls "$S/t11run1"
+[73]  Bash: S="C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad"; mkdir -p "$S/t11run1"; mv "$S"/t11scripts/*.txt "$S/t11run1/"; rm -rf "$S/fresh"; mkdir -p "$S/fresh"; cd d:/Research/Eidetic && robocopy . "$(cygpath -w "$S/fresh/Eidetic")" //E //XD build .venv .git __pycache__ //NFL //NDL //NJH //NP | grep -E "Files :"; echo "robocopy exit ${PIPESTATUS[0]}"; ls "$S/t11run1"
+[74] 2026-12-14T00:31:14.692Z PowerShell: $S = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad"; cmd /c "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$S\t11scripts\setup.ps1`" -Clone `"$S\fresh\Eidetic`" > `"$S\t11scripts\setup.out.txt`" 2>&1"; "setup process exit $LASTEXITCODE"; Select-String -Path "$S\t11scripts\setup.out.txt" -Pattern '^===|VCINSTALLDIR=|Finished installation$' | ForEach-Object { $_.Line.Trim() }; cmd /c "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$S\t11scripts\build.ps1`" -Clone `"$S\fresh\Eidetic`" > `"$S\t11scripts\build.out.txt`" 2>&1"; "build process exit $LASTEXITCODE"; Select-String -Path "$S\t11scripts\build.out.txt" -Pattern '^===|VCINSTALLDIR=|MSVC environment from|tests passed|tests failed|checked|present|^Ran |^OK|FAILED|\.dll$' | ForEach-Object { $_.Line.Trim() }
+[75] 2026-12-14T00:33:57.646Z PowerShell: $S = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad"; $l = Get-Content "$S\t11scripts\build.out.txt"; $a = ($l | Select-String 'Dump of file').LineNumber; $l[($a-1)..($a+22)]
+[76] 2026-12-14T00:34:08.611Z Bash: cd d:/Research/Eidetic && sed -n 410,476p .workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--tasking-1.md; grep -n -i "dumpbin" .workflow-docs/202612112308_eidetic-windows-v1/*.md
+[77] 2026-12-14T00:34:10.968Z PowerShell: $S = "C:\Users\brend\AppData\Local\Temp\claude\s\898054846702\scratchpad"; . "$S\fresh\Eidetic\tools\Enter-MsvcEnvironment.ps1" | Out-Null; foreach ($f in @("$S\fresh\Eidetic\build\windows-msvc-x64-debug\eidetic.exe", "C:\Qt\6.12.1\msvc2022_64\bin\Qt6Widgets.dll", "C:\Qt\6.12.1\msvc2022_64\bin\Qt6Gui.dll")) { "== $f"; (dumpbin /nologo /dependents $f) | Where-Object { $_ -match '^\s+\S+\.dll\s*$' } | ForEach-Object { $_.Trim() } }
+[78] 2026-12-14T00:34:27.361Z Bash: cd d:/Research/Eidetic && echo "== step 6"; git grep --no-index -n -E "(^|[^A-Za-z])[A-Za-z]:[\\/]|/Users/|/opt/" -- CMakePresets.json CMakeLists.txt cmake src tests/CMakeLists.txt tests/core .github; echo "exit $?"; echo "== step 7"; sha256sum STYLE-vocabulary.md Docs/eidetic-features.md STYLE-cpp.md; echo "== step 8"; grep -n "#include" src/main.cpp
+[79] 2026-12-14T00:34:30.315Z PowerShell: . tools\Enter-MsvcEnvironment.ps1 | Out-Null; . .venv\Scripts\Activate.ps1; $env:CMAKE_PREFIX_PATH = 'C:\Qt\6.12.1\msvc2022_64'; foreach ($c in 'debug','release') { cmd /c "cmake --preset windows-msvc-x64-$c >nul 2>&1"; "configure $c exit $LASTEXITCODE"; cmd /c "cmake --build --preset windows-msvc-x64-$c >nul 2>&1"; "build $c exit $LASTEXITCODE"; $o = cmd /c "ctest --preset windows-msvc-x64-$c 2>&1"; "ctest $c exit $LASTEXITCODE"; $o | Select-String 'tests passed|link_policy' | ForEach-Object { $_.Line.Trim() } }; Test-Path build\windows-msvc-x64-debug\lp\rejects-generator-expression\CMakeCache.txt
+[80] 2026-12-14T00:34:52.751Z Bash: cd d:/Research/Eidetic && ls .workflow-docs/202612112308_eidetic-windows-v1/; grep -n -i -E "report|complet" STYLE-workflow-docs.md | head -40
+[81] 2026-12-14T00:34:55.374Z Bash: cd d:/Research/Eidetic && sed -n 1,130p STYLE-workflow-docs.md; head -20 .workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--tasking-1.md
+[82] 2026-12-14T00:34:58.536Z Bash: cd d:/Research/Eidetic && sed -n 130,400p STYLE-workflow-docs.md
+[83] 2026-12-14T00:35:02.714Z Bash: cd d:/Research/Eidetic && grep -n -i -E "workflow-status|workflow-instrument|Draft|completion report" STYLE-workflow-vocabulary.md STYLE-agent-handoffs.md .workflow-docs/202612112308_eidetic-windows-v1/0[12]*.md | head -20; sed -n 1,12p .workflow-docs/202612112308_eidetic-windows-v1/02_tranches.md
+[84] 2026-12-14T00:35:22.437Z Bash: cd d:/Research/Eidetic && cat STYLE-git.md | tr -d '\r'; echo ======; cat src/core/CMakeLists.txt; echo ======; git status --porcelain=v1 -uall | wc -l; git status --porcelain=v1 -uall | grep -v -E "^\?\? (tests/checks/fixtures/|\.workflow-docs/|STYLE-)" 
+[85] 2026-12-14T00:35:32.104Z Bash: S="C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad"; cat > "$S/t11scripts/cmdlog.py" <<'EOF'
+import json, re, sys, pathlib
+src = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2])
+cmds = []
+for line in src.read_text(encoding="utf-8").splitlines():
+    try: rec = json.loads(line)
+    except Exception: continue
+    msg = rec.get("message") or {}
+    content = msg.get("content") if isinstance(msg, dict) else None
+    if not isinstance(content, list): continue
+    for c in content:
+        if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name") in ("Bash", "PowerShell"):
+            cmds.append((rec.get("timestamp", ""), c["name"], c["input"].get("command", "")))
+out.write_text("\n".join(f"[{i+1}] {t} {n}: {cmd}" for i, (t, n, cmd) in enumerate(cmds)), encoding="utf-8")
+print("total commands:", len(cmds))
+pat = re.compile(r"(?<![\w./-])(git|gh)(\.exe)?\s+([a-z-]+)")
+subs = {}
+for i, (t, n, cmd) in enumerate(cmds):
+    for m in pat.finditer(cmd):
+        sub = f"{m.group(1)} {m.group(3)}"
+        subs.setdefault(sub, []).append(i + 1)
+for k, v in sorted(subs.items()): print(f"{k}: {len(v)} uses, commands {v[:12]}")
+EOF
+python "$S/t11scripts/cmdlog.py" "C:/Users/brend/.claude/projects/d--Research-Eidetic/82545bc3-e9ee-43a3-adf6-5aa279701c35.jsonl" "$S/t11scripts/command-log.txt"
+[86] 2026-12-14T00:35:38.002Z Bash: S="C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad"; python - "$S/t11scripts/command-log.txt" <<'EOF'
+import re, sys
+text = open(sys.argv[1], encoding="utf-8").read()
+entries = re.split(r"\n(?=\[\d+\] )", text)
+pat = re.compile(r"(?<![\w./-])(git|gh)(\.exe)?\s+[^;&|\n]*")
+for e in entries:
+    n = e.split("]")[0][1:]
+    for m in pat.finditer(e):
+        s = m.group(0).strip()
+        if s.startswith(("git grep", "git check-attr", "git status", "git log")) and len(s) > 0:
+            print(f"[{n}] {s[:150]}"); continue
+        print(f"[{n}] {s[:220]}")
+EOF
+[87] 2026-12-14T00:35:47.966Z Bash: cd d:/Research/Eidetic && grep -n -E "^on:|^  (push|pull_request|workflow_dispatch):|EIDETIC_QT_VERSION: |^  [a-z-]+:$|    name: G|runs-on:|uses: |python-version|pip install|aqt install-qt|CMAKE_PREFIX_PATH=|Enter-MsvcEnvironment|name: G1|name: G2|cmake --preset|cmake --build|ctest --preset|unittest discover|checks/.*\.py --root|fail-fast" .github/workflows/ci.yml; echo ---; grep -n -E "continue-on-error|^\s+if:|paths|-latest|cache" .github/workflows/ci.yml; echo "negative grep exit $?"; wc -l .github/workflows/ci.yml
+[88] 2026-12-14T00:35:53.969Z Bash: cd d:/Research/Eidetic && D="C:/Users/brend/.claude/skills/development-policies/references"; for f in STYLE-architecture.md STYLE-verification.md STYLE-workflow-docs.md STYLE-workflow-vocabulary.md STYLE-upstream-contracts.md STYLE-agent-handoffs.md STYLE-agent-language.md STYLE-writing.md STYLE-docs.md STYLE-git.md; do a=$(sha256sum "$D/$f" | cut -c1-64); b=$(sha256sum "$f" | cut -c1-64); [ "$a" = "$b" ] && r=match || r=DIFFER; echo "| \`$f\` | \`$b\` | $r |"; done; sed -n 643,691p .workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--tasking-1.md
+[89] 2026-12-14T00:36:16.913Z Bash: cd d:/Research/Eidetic && tr -d '\r' < STYLE-writing.md | grep -n -i -E "numer|digit|number|heading|bold|table|list" | head -30; echo ----; tr -d '\r' < STYLE-docs.md | grep -n -i -E "heading|---|table|bold|code block|fence|front" | head -30
+[90] 2026-12-14T00:36:19.441Z Bash: cd d:/Research/Eidetic && tr -d '\r' < STYLE-writing.md | sed -n 300,330p; tr -d '\r' < STYLE-docs.md | sed -n 20,50p
+[91] 2026-12-14T00:39:09.389Z Bash: cd d:/Research/Eidetic && for f in STYLE-*.md Docs/eidetic-features.md; do c=$(tr -cd '\r' < "$f" | wc -c); l=$(wc -l < "$f"); echo "$f CR=$c LF=$l"; done
+[92] 2026-12-14T00:39:15.663Z Bash: cd d:/Research/Eidetic && .venv/Scripts/python.exe -c "
+import pathlib
+for p in ['STYLE-architecture.md','STYLE-vocabulary.md','STYLE-cpp.md','Docs/eidetic-features.md','C:/Users/brend/.claude/skills/development-policies/references/STYLE-architecture.md']:
+    b = pathlib.Path(p).read_bytes(); print(p, 'CRLF', b.count(b'\r\n'), 'LF', b.count(b'\n'), 'BOM', b[:3]==b'\xef\xbb\xbf')
+"
+[93] 2026-12-14T00:39:26.343Z Bash: cd d:/Research/Eidetic && .venv/Scripts/python.exe - <<'EOF'
+import pathlib
+p = pathlib.Path(".workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--completion-report-1.md")
+t = p.read_text(encoding="utf-8")
+def rep(old, new):
+    global t
+    assert t.count(old) == 1, old
+    t = t.replace(old, new)
+rep("""   read-only `git ls-files --eol`: text files show `i/lf`; the 12 governance
+   documents and `Docs/eidetic-features.md` show `i/crlf` with `attr/-text`.""",
+"""   read-only `git ls-files --eol`: every file shows `i/lf`; the 12 governance
+   documents and `Docs/eidetic-features.md` also show `attr/-text`.""")
+rep("""   `.workflow-docs/` in the public repository, those paths become public.
+""",
+"""   `.workflow-docs/` in the public repository, those paths become public.
+5. **K08 rationale (acknowledge).** K08 states that the depot governance
+   documents use CRLF line endings. A byte count shows LF line endings and no
+   byte order mark in all 12 root governance documents, in
+   `Docs/eidetic-features.md`, and in the depot files. The `-text` rules stay
+   as K08 specifies them and remain correct: git stores those files unchanged,
+   so a fresh clone is byte-identical whatever `core.autocrlf` is. Only the
+   stated reason differs from the files.
+""")
+rep("""```powershell
+gh pr close <number> --repo brendenalkire/eidetic --delete-branch
+git switch main
+git branch -D check/red-state
+```""",
+"""```powershell
+git switch main
+gh pr close <number> --repo brendenalkire/eidetic --delete-branch
+```""")
+p.write_text(t, encoding="utf-8", newline="\n")
+EOF
+grep -n "Five lock items" -A3 .workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--completion-report-1.md
+[94] 2026-12-14T00:39:34.784Z Bash: cd d:/Research/Eidetic && R=.workflow-docs/202612112308_eidetic-windows-v1/03-01_tranche-01--completion-report-1.md && .venv/Scripts/python.exe - "$R" <<'EOF'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+old = """Five lock items cannot close before Tasks 12 and 13: LK-01 (fresh-clone
+hashes), LK-02, LK-03, and LK-08 (the red-state pull request), and LK-04 (the
+macOS job)."""
+new = """Seven lock items have a part that cannot close before Tasks 12 and 13: LK-01
+and LK-12 (fresh-clone hashes), LK-02, LK-03, and LK-08 (the red-state pull
+request), LK-04 (the macOS job), and LK-11 (green G1 and G6 on CI)."""
+assert t.count(old) == 1; p.write_text(t.replace(old, new), encoding="utf-8", newline="\n")
+EOF
+.venv/Scripts/python.exe "C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad/vocab_check.py" "$R" | grep -v -E "\[(lock|item|capture|source|record|name|library|overlay|STYLE-agent-language.md)\]" 
+[95] 2026-12-14T00:39:39.873Z Bash: cd d:/Research/Eidetic && grep -n -B8 -E "Proscribed alternates:.*\`(folder|mask|database)\`" STYLE-vocabulary.md | grep -E "^[0-9]+-###|Proscribed|Usage"
+[96] 2026-12-14T00:39:47.376Z Bash: cd d:/Research/Eidetic && W=.workflow-docs/202612112308_eidetic-windows-v1 && sed -i 's/that a stale fixture cache cannot mask a result and the fixture uses the/that a stale fixture cache cannot hide a result and the fixture uses the/' $W/03-01_tranche-01--completion-report-1.md && grep -c "cannot hide a result" $W/03-01_tranche-01--completion-report-1.md && S="C:/Users/brend/AppData/Local/Temp/claude/s/898054846702/scratchpad" && .venv/Scripts/python.exe "$S/t11scripts/cmdlog.py" "C:/Users/brend/.claude/projects/d--Research-Eidetic/82545bc3-e9ee-43a3-adf6-5aa279701c35.jsonl" "$W/03-01_tranche-01--completion-report-1--command-log.txt" && grep -c -E "git (add|commit|push|tag|remote|switch|checkout|branch|rebase|reset|merge)|gh (repo create|pr )|-X (PUT|POST|PATCH|DELETE)" "$W/03-01_tranche-01--completion-report-1--command-log.txt"

@@ -1,0 +1,5 @@
+aqtinstall @ git+https://github.com/miurahr/aqtinstall@4c759852b1108cc801d8e24979136b895b5155d4
+clang-format==23.1.5
+clang-tidy==23.1.6
+cmake==4.5.1
+ninja==1.13.2
