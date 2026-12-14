@@ -1,6 +1,6 @@
 ---
 date-created: 2026-12-12T00:03:24
-date-updated: 2026-12-12T00:03:24
+date-updated: 2026-12-13T20:12:46
 ---
 
 # Controlled vocabulary
@@ -375,3 +375,32 @@ itself; "thumbnail" names the small image inside the tile).
 zoom, pan, previous and next navigation, fullscreen mode, and edit mode.
 
 **Proscribed alternates:** `preview window`, `image window`, `lightbox`.
+
+## Settings keys
+
+Each settings key below is a key in the file `settings.ini` in the data root
+(PRD decision R03). The table in `src/core/Settings.cpp` is the only
+declaration of each settings key's default value. A change to a settings key
+requires the project owner's approval and an update to this list.
+
+- `settings/version`: decimal integer; the version of the settings key set
+  that the file follows.
+- `hotkey/binding`: hotkey binding text; the key combination of the global
+  hotkey that starts a capture.
+- `ingest/enabled`: `true` or `false`; whether ingest files images that other
+  applications place on the clipboard.
+- `preview/enabled`: `true` or `false`; whether the preview appears after a
+  capture completes.
+- `history/cap`: decimal integer; the number of captures history holds before
+  pruning removes the oldest unpinned captures.
+- `startAtLogin/enabled`: `true` or `false`; whether Eidetic starts when the
+  user signs in to Windows.
+- `updateCheck/enabled`: `true` or `false`; whether Eidetic queries the latest
+  release at most once per 24 hours.
+- `updateCheck/lastCheckedAt`: UTC timestamp or empty; the time of the most
+  recent update check, or no time when no update check has run.
+- `firstRun/completed`: `true` or `false`; whether the user has completed the
+  first-run choices for ingest and the hotkey.
+- `gallery/firstCloseNoticeShown`: `true` or `false`; whether Eidetic has
+  shown the tray message, on the first close of the gallery, that Eidetic
+  still runs in the tray.

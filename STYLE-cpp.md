@@ -1,6 +1,6 @@
 ---
 date-created: 2026-12-13T16:00:00
-date-updated: 2026-12-13T16:00:00
+date-updated: 2026-12-13T20:12:46
 ---
 
 # STYLE-cpp.md
@@ -153,7 +153,7 @@ rules that apply to their scope.
 - The script `tools/checks/platform_leak_check.py` (CI gate G5) is the single
   authoritative implementation of these rules.
 - The library target `eidetic_core` links `Qt6::Core`, `Qt6::Gui`, `Qt6::Sql`,
-  and the header-only target `eidetic_platform` only. The CMake function
+  and the target `eidetic_platform` only. The CMake function
   `eidetic_assert_core_link_set` in `cmake/EideticLinkPolicy.cmake` is the
   single authoritative implementation of this rule.
 

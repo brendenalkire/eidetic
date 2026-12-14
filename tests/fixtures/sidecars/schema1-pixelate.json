@@ -1,0 +1,29 @@
+{
+    "schema": 1,
+    "id": "20261201T120000Z-000000",
+    "createdAt": "2026-12-01T12:00:00.000Z",
+    "lastCapturedAt": "2026-12-01T12:00:00.000Z",
+    "width": 800,
+    "height": 600,
+    "contentHash": "sha256:9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d",
+    "origin": "eidetic",
+    "captureMode": "region",
+    "recovered": false,
+    "tags": ["password"],
+    "pinned": false,
+    "note": "",
+    "shapes": [
+        {
+            "type": "pixelate",
+            "id": "s1",
+            "rect": [40.0, 40.0, 300.0, 60.0],
+            "blockSize": 16
+        },
+        {
+            "type": "pixelate",
+            "id": "s2",
+            "rect": [400.5, 10.0, 120.0, 30.0],
+            "blockSize": 8
+        }
+    ]
+}

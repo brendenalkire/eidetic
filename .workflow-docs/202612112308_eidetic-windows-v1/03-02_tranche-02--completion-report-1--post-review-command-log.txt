@@ -1,0 +1,110 @@
+Post-review command log for Tranche 2 (code review of 2026-12-13 and repair of 2026-12-14)
+
+Scope: every shell command that the reviewing and repairing agent ran, in
+order. Timestamps were not recorded. File reads and edits made through the
+agent's file tools (not the shell) are not listed; the files they changed are
+listed in the completion report under "Post-review revision (2026-12-14)".
+"scratch" stands for the agent's session scratchpad,
+C:\Users\brend\AppData\Local\Temp\claude\s\186147926875\scratchpad.
+
+No command ran git add, git commit, git push, git switch, git checkout,
+git merge, git tag, git rebase, git reset, gh pr create, or gh api with a
+method other than GET. Every gh api call below is a GET of a file of
+qt/qtbase at tag v6.12.1.
+
+Review
+ 1. ls -la .workflow-docs/202612112308_eidetic-windows-v1/; ls *.md; git diff --stat; git status --short | wc -l
+ 2. grep -n "^#" 03-02_tranche-02--tasking-1.md | head -80
+ 3. wc -l over src/core, src/platform, tests; git diff -- src/ tests/ CMakeLists.txt
+ 4. cat of src/core/HotkeyBinding.*, CaptureId.*, UtcTimestamp.cpp
+ 5. cat of src/core/DataLocation.*, DataRoot.*, Shape.h, Annotation.*, CaptureRecord.h, UtcTimestamp.h, Origin.h, CMakeLists.txt
+ 6. cat of every file in src/platform and src/platform/fake
+ 7. grep of test function names in tests/core/tst_SidecarCodec.cpp; ls -R tests/fixtures
+ 8. gh api (GET) src/corelib/io/qsettings.cpp?ref=v6.12.1 into %TEMP%; grep and sed over it (syncConfFile)
+ 9. sed and grep over qsettings.cpp (write path, ~QConfFileSettingsPrivate, QConfFile::fromName, get)
+10. grep over qsettings.cpp (initAccess, setStatus, ~QSettings, sync)
+11. grep over qsettings.cpp (QConfFile::isWritable, initAccess call sites)
+12. cat tests/fixtures/sidecars/schema2-newer.json; grep roundTripsEveryAcceptedRow in tst_HotkeyBinding.cpp
+13. grep TD04 in 02_tranches.md; grep layout-version in 01_prd.md
+14. sed -n 233,245p and 895,905p 02_tranches.md
+15. gh api (GET) src/corelib/io/qfilesystementry.cpp?ref=v6.12.1 into %TEMP%; grep isRelative and isAbsolute
+16. git diff -- STYLE-cpp.md README.md STYLE-vocabulary.md
+
+Repair
+17. grep in STYLE-cpp.md (sections); ls build; ls tools/checks; sed README.md (build section)
+18. sed -n 90,142p and 259,300p STYLE-cpp.md; grep in tools/checks/ownership_check.py
+19. gh api (GET) qsavefile.cpp, qfilesystemengine_win.cpp, qdir.cpp, qfileinfo.cpp at v6.12.1 into %TEMP%; grep and sed over them
+20. sed -n 55,95p qsavefile.cpp; a recursive grep over %TEMP% and two gh api (GET) calls for qtemporarydir.h and qjsonwriter.cpp in the same command. The recursive grep ran past the time limit and the agent stopped the command (task bzo9rrq60); the two gh api calls produced no output that the agent used.
+21. grep serialize( and isOk() over tests and src
+22. mkdir scratch/pre-fix; cp of the Task 1 to 11 versions of the 14 source and test files that the repair changes into scratch/pre-fix; sed and grep over tests/core/tst_DataLocation.cpp
+23. cat tests/core/tst_UtcTimestamp.cpp; sed over tests/core/tst_HotkeyBinding.cpp
+24. grep contentHashBytes and includes in src/core/SidecarCodec.cpp
+25. sed -i replacing "SidecarCodec::serialize(" with "serializedJson(" in tests/core/tst_SidecarCodec.cpp
+26. python edit: tests/core/tst_SidecarCodec.cpp (refusal tests)
+27. python edit: src/core/Settings.cpp (read helpers)
+28. python edit: src/core/Settings.cpp (write path, boolean constants, includes)
+29. sed -i (warning key names) on src/core/Settings.cpp; python edit: src/core/Settings.h
+30. python edit: tests/core/tst_Settings.cpp
+31. python edit: src/core/UtcTimestamp.cpp, UtcTimestamp.h, tests/core/tst_UtcTimestamp.cpp, src/core/DataLocation.cpp, DataLocation.h
+32. python edit: tests/core/tst_DataLocation.cpp (two commands)
+33. python edit: tests/core/tst_HotkeyBinding.cpp
+34. cmake --build --preset windows-msvc-x64-debug (after tools\Enter-MsvcEnvironment.ps1, .venv activation, CMAKE_PREFIX_PATH)
+35. ctest --preset windows-msvc-x64-debug -R "tst_(HotkeyBinding|Settings|SidecarCodec|DataLocation|UtcTimestamp)" --output-on-failure
+36. tst_HotkeyBinding.exe -o scratch\hk.txt,txt; grep over scratch/hk.txt
+37. python edit: tests/core/tst_HotkeyBinding.cpp (one failure entry per key)
+38. cmake --build (target tst_HotkeyBinding); tst_HotkeyBinding.exe -o scratch\hk.txt,txt
+39. python edit: src/core/HotkeyBinding.cpp, HotkeyBinding.h (hasStableText)
+40. cmake --build --preset windows-msvc-x64-debug; ctest --preset windows-msvc-x64-debug
+41. Probes P13 to P15: mkdir scratch/fixed; cp of the repaired Settings.cpp, Settings.h, UtcTimestamp.cpp, DataLocation.cpp into it; sha256sum of them into scratch/fixed/sums.txt; cp of the scratch/pre-fix versions into src/core
+42. cmake --build (targets tst_Settings, tst_UtcTimestamp, tst_DataLocation); each executable with -o scratch\probe-<name>.txt,txt
+43. cp of scratch/fixed files back into src/core; sha256sum -c scratch/fixed/sums.txt (all OK)
+44. Probe P16: cp src/core/SidecarCodec.cpp to scratch/fixed; sha256sum into scratch/fixed/codec.sum; python edit inserting "false &&" into the parse check of serialize
+45. cmake --build (target tst_SidecarCodec); tst_SidecarCodec.exe refusesRecordThatParseRejects -o scratch\probe-codec.txt,txt
+46. cp scratch/fixed/SidecarCodec.cpp to src/core; sha256sum -c scratch/fixed/codec.sum (OK)
+47. sed over README.md (check commands)
+48. cmake --build --preset windows-msvc-x64-debug; python tools/checks/format_check.py (exit 1, formatting only)
+49. .venv\Scripts\clang-format.exe -i on the 15 changed files; python tools/checks/format_check.py (exit 0)
+50. cmake --build --preset windows-msvc-x64-debug; python tools/checks/tidy_check.py (exit 1)
+51. python edit: tests/core/tst_SidecarCodec.cpp (designated initializers, optional check), tests/core/tst_HotkeyBinding.cpp (unsigned bit operations); clang-format -i on both
+52. cmake --build --preset windows-msvc-x64-debug; python tools/checks/tidy_check.py (exit 0)
+53. format_check.py, platform_leak_check.py, ownership_check.py, governance_check.py, python -m unittest discover -s tests/checks -p "test_*.py", ctest --preset windows-msvc-x64-debug (all exit 0; 22 of 22)
+54. cmake --preset windows-msvc-x64-release; cmake --build --preset windows-msvc-x64-release; ctest --preset windows-msvc-x64-release (all exit 0; 22 of 22)
+55. git grep --untracked inspections 4, 3, and 5; the five changed test executables with -o scratch\final-<name>.txt,txt
+
+Completion report revision
+56. grep over STYLE-workflow-docs.md (no output); wc -l and grep over STYLE-workflow-docs.md, STYLE-workflow-vocabulary.md, STYLE-agent-handoffs.md
+57. grep over STYLE-workflow-vocabulary.md (no output)
+58. grep over STYLE-workflow-vocabulary.md, STYLE-agent-handoffs.md, and 03-01_tranche-01--completion-report-1.md (amendment wording)
+59. sed -n 1,80p 03-01_tranche-01--completion-report-1.md; grep over 03-02_tranche-02--tasking-1.md and this report
+60. powershell.exe -NoProfile -ExecutionPolicy Bypass -File scratch\fresh-run.ps1 (fresh-copy run 3; see the completion report)
+61. sha256sum of the governance documents; grep over STYLE-writing.md
+62. python edits of 03-02_tranche-02--completion-report-1.md (four commands); grep over it
+63. cat of scratch/fresh-run.log (twice, while run 3 ran); a wait loop on that log (stopped by the agent before it ended); iconv of scratch/fresh-run.log after run 3 ended
+64. python edits of 03-02_tranche-02--completion-report-1.md (run 3, Task 12 note) and of this log
+
+After the owner approved the report (Task 12 walkthrough and the copy of A01 to A05 into the tasking file, 2026-12-14):
+
+65. git status --short --branch; git ls-files --others --exclude-standard; cat .git/info/exclude; git remote -v; ls of the workflow folder; git ls-files .workflow-docs
+66. grep over this report; git diff --stat; gh auth status; git log --oneline -3
+67. sed and grep over this report and 03-01_tranche-01--tasking-1.md; git log --stat -1 (read only)
+68. git ls-files --others --exclude-standard | wc -l; git diff --name-only | wc -l; git fetch --dry-run (updates no ref); git rev-parse origin/main
+69. sed and grep over 03-01_tranche-01--tasking-1.md and 03-02_tranche-02--tasking-1.md (five commands; the last also greps this report)
+70. grep over this report and this log; sed over this report (twice)
+71. cat >> of this log (this block)
+
+After the owner's Task 12 commit e45d01f and pull request #3 (recording the CI run, 2026-12-14):
+
+72. git branch --show-current; git log --oneline -3; git status --short; gh pr list --head feature/tranche-02-core-domain-types --state all (read only)
+73. git show --stat and --name-only of HEAD; gh pr checks 3
+74. gh run list --branch feature/tranche-02-core-domain-types; gh pr checks 3 --watch --interval 60 in the background (exit 1: one failed check), then gh pr checks 3
+75. cat of that background command's output
+76. gh run view 49252512682 --log-failed
+77. gh run view 49252520585 --json (event, jobs); gh run view 49252520585 --log --job 151525895705 into scratch/g6-pr3.log; grep of the ctest lines
+78. grep over 03-01_tranche-01--completion-report-1.md; gh api GET repos/brendenalkire/eidetic/branches/main/protection/required_status_checks
+79. gh pr view 3 --json mergeStateStatus,mergeable,reviewDecision; grep over scratch/g6-pr3.log and both completion reports
+80. gh api GET repos/brendenalkire/eidetic/branches/main/protection; gh pr view 1 and gh pr view 2 --json
+81. grep over tests/CMakeLists.txt and tests/checks/CMakeLists.txt; gh pr view 2 --json files
+82. grep over tests/CMakeLists.txt, tests/checks/CMakeLists.txt, and CMakeLists.txt
+83. sed -n 1,30p CMakeLists.txt; grep over tests/core/CMakeLists.txt and this report
+84. grep and sed over this report
+85. cat >> of this log (this block)

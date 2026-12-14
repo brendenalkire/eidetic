@@ -1,0 +1,25 @@
+{
+    "schema": 1,
+    "id": "20261212T000324Z-7f3a9c",
+    "createdAt": "2026-12-12T00:03:24.512Z",
+    "lastCapturedAt": "2026-12-12T00:03:24.512Z",
+    "width": 1920,
+    "height": 1080,
+    "contentHash": "sha256:3f9a1c0e5b7d2a4f6e8c1b3d5f7a9c2e4b6d8f0a1c3e5b7d9f2a4c6e8b0d1f3a",
+    "origin": "eidetic",
+    "captureMode": "region",
+    "recovered": false,
+    "tags": ["invoice"],
+    "pinned": false,
+    "note": "",
+    "shapes": [
+        {
+            "type": "arrow",
+            "id": "s1",
+            "color": "#E53935FF",
+            "strokeWidth": 4,
+            "from": [10.25, 20.5],
+            "to": [123.456789012345, 120.0625]
+        }
+    ]
+}

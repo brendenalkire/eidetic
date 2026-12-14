@@ -1,5 +1,6 @@
 add_subdirectory(core)
 add_subdirectory(platform)
+add_subdirectory(platform/fake)
 
 if(WIN32 AND NOT EIDETIC_CORE_ONLY)
     add_subdirectory(platform/win)

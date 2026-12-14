@@ -3,9 +3,10 @@
 Eidetic is a Windows desktop application, in development, that will store every
 capture in a searchable history, where the user can annotate and re-copy it.
 
-This version contains the build system, the continuous-integration (CI) gates,
-the core target `eidetic_core` with one function, and a placeholder
-executable. It has no user-facing feature yet.
+This version contains the build system; the continuous-integration (CI) gates;
+the core target `eidetic_core` with the domain types, the data location, the
+settings, and the sidecar codec; the platform interfaces with test fakes; and
+a placeholder executable. It has no user-facing feature yet.
 
 ## Prerequisites
 
